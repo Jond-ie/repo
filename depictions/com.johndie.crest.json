@@ -12,7 +12,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Version",
-          "text": "1.1.1",
+          "text": "1.1.2",
           "_sync": "compat"
         },
         {
@@ -90,11 +90,11 @@
         },
         {
           "class": "DepictionHeaderView",
-          "title": "What's New in 1.1.1"
+          "title": "What's New in 1.1.2"
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- **Crest Music folder:** music in **On My iPhone → Crest Music** in the Files app plays in Crest, and Add from Files and Wi-Fi Transfer copy into it. **Open Crest's Folder** under Library → Add Music takes you there.\n- **Fixed:** songs put in the old \"Crest\" folder in Files never showed up; the jailbroken app isn't allowed to read that folder. Move them into Crest Music.\n- **Small screens:** on the iPhone SE (1st gen) and other 4-inch iPhones, the cover on Now Playing is bigger and the keys are smaller.\n- **A new library** shows Add from Files and Wi-Fi Transfer buttons on Home.\n\nEvery version's notes are in the Changelog tab."
+          "markdown": "- **Artist pages:** Play, Shuffle and Shuffle Albums. Shuffle Albums plays the artist's albums in a random order, each one start to finish.\n- **Featured artists:** a song tagged \"Artist A feat. Artist B\" sits with the rest of Artist A's songs, and shows under **Appears On** on Artist B's page.\n- **Tap the artist** on an album page to open their page.\n- **Album columns:** the grid button on Albums and artist pages picks Automatic or 2 to 6 columns.\n- **Back to the playing song:** swipe Now Playing down and the song list behind it scrolls to the playing song.\n- **Fixed:** levelling sometimes skipped the next song, and Settings was cut off on 4-inch iPhones. Tempo is greyed out while Bit-Perfect is on, since Bit-Perfect plays songs untouched.\n\nEvery version's notes are in the Changelog tab."
         },
         {
           "class": "DepictionHeaderView",
@@ -102,7 +102,7 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- **iOS 15 to 27.** Rootless and RootHide jailbreaks.\n- 1.1.1 was tested on an iPhone XR (iOS 16.0.3). The small-screen change hasn't been seen on a 4-inch iPhone yet. 1.1.0 also launched in an iOS 18.6.2 virtual iPhone; earlier versions were tested on an iPhone 7 (iOS 15.8.6), an iPhone 11 Pro Max (iOS 16.2), an iPhone SE 2nd gen (iOS 17.5.1) and an iPhone 11 Pro (iOS 18).\n- No jailbreak? The TrollStore and sideload versions are on [GitHub](https://github.com/Jond-ie/crest/releases). They add music with Wi-Fi Transfer only, for now.\n- If it ever sends your phone to Safe Mode, open Sileo (it still works there) and uninstall it. Then [tell me](https://github.com/Jond-ie/crest/issues)."
+          "markdown": "- **iOS 15 to 27.** Rootless and RootHide jailbreaks.\n- 1.1.2 was tested on an iPhone XR (iOS 16.0.3), and Settings at a 4-inch iPhone's width (not on a real one yet). 1.1.0 also launched in an iOS 18.6.2 virtual iPhone; earlier versions were tested on an iPhone 7 (iOS 15.8.6), an iPhone 11 Pro Max (iOS 16.2), an iPhone SE 2nd gen (iOS 17.5.1) and an iPhone 11 Pro (iOS 18).\n- No jailbreak? The TrollStore and sideload versions are on [GitHub](https://github.com/Jond-ie/crest/releases). They add music with Wi-Fi Transfer only, for now.\n- If it ever sends your phone to Safe Mode, open Sileo (it still works there) and uninstall it. Then [tell me](https://github.com/Jond-ie/crest/issues)."
         },
         {
           "class": "DepictionHeaderView",
@@ -126,6 +126,14 @@
       "tabname": "Changelog",
       "class": "DepictionStackView",
       "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "1.1.2"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Artist pages:** Play, Shuffle and Shuffle Albums. Shuffle Albums plays the artist's albums in a random order, each one start to finish.\n- **Featured artists:** a song tagged \"Artist A feat. Artist B\" sits with the rest of Artist A's songs, and shows under **Appears On** on Artist B's page.\n- **Tap the artist** on an album page to open their page.\n- **Album columns:** the grid button on Albums and artist pages picks Automatic or 2 to 6 columns.\n- **Back to the playing song:** swipe Now Playing down and the song list behind it scrolls to the playing song.\n- **Fixed:** levelling sometimes skipped the next song, and Settings was cut off on 4-inch iPhones. Tempo is greyed out while Bit-Perfect is on, since Bit-Perfect plays songs untouched."
+        },
         {
           "class": "DepictionHeaderView",
           "title": "1.1.1"
