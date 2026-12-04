@@ -12,7 +12,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Version",
-          "text": "1.1.3",
+          "text": "1.1.4",
           "_sync": "compat"
         },
         {
@@ -28,39 +28,39 @@
           "screenshots": [
             {
               "url": "https://jond-ie.github.io/repo/screenshots/crest/player.png",
-              "accessibilityText": "Now Playing: smoked acrylic panel, aluminium keys, dot-matrix display"
+              "accessibilityText": "Now Playing in the Deck layout: acrylic panel, dot-matrix display, aluminium keys"
             },
             {
-              "url": "https://jond-ie.github.io/repo/screenshots/crest/home.png",
-              "accessibilityText": "Home: library stats, recently played and recently added"
+              "url": "https://jond-ie.github.io/repo/screenshots/crest/stage.png",
+              "accessibilityText": "Stage layout: the song on a big LCD with a dot-matrix waveform"
             },
             {
-              "url": "https://jond-ie.github.io/repo/screenshots/crest/library.png",
-              "accessibilityText": "Library"
-            },
-            {
-              "url": "https://jond-ie.github.io/repo/screenshots/crest/albums.png",
-              "accessibilityText": "Albums grid"
+              "url": "https://jond-ie.github.io/repo/screenshots/crest/fullbleed.png",
+              "accessibilityText": "Full Bleed layout: the cover edge to edge"
             },
             {
               "url": "https://jond-ie.github.io/repo/screenshots/crest/album.png",
-              "accessibilityText": "Album page coloured from its cover, with the mini player"
+              "accessibilityText": "Album page in its cover's colours, the cover edge to edge"
+            },
+            {
+              "url": "https://jond-ie.github.io/repo/screenshots/crest/home.png",
+              "accessibilityText": "Home: Last Played card with Resume and Shuffle, pinned albums, recently played"
+            },
+            {
+              "url": "https://jond-ie.github.io/repo/screenshots/crest/albums.png",
+              "accessibilityText": "Library: Albums, Artists, Songs, Playlists and Genres tabs over the album grid"
+            },
+            {
+              "url": "https://jond-ie.github.io/repo/screenshots/crest/artist.png",
+              "accessibilityText": "Artist page: picture, Play and Shuffle, top songs, albums"
             },
             {
               "url": "https://jond-ie.github.io/repo/screenshots/crest/deck-tone.png",
-              "accessibilityText": "The Deck, Tone: EQ curve, knobs, transitions, ReplayGain"
+              "accessibilityText": "The Deck: EQ curve, knobs, presets, transitions and levelling"
             },
             {
-              "url": "https://jond-ie.github.io/repo/screenshots/crest/deck-space.png",
-              "accessibilityText": "The Deck, Space: balance, width, reverb, tempo, key lock"
-            },
-            {
-              "url": "https://jond-ie.github.io/repo/screenshots/crest/equalizer.png",
-              "accessibilityText": "Equalizer: response curve and per-output EQ"
-            },
-            {
-              "url": "https://jond-ie.github.io/repo/screenshots/crest/visualizer.png",
-              "accessibilityText": "Full-screen visualizer"
+              "url": "https://jond-ie.github.io/repo/screenshots/crest/customize.png",
+              "accessibilityText": "Customize: layouts, skins and colours with a live preview"
             }
           ]
         },
@@ -90,11 +90,11 @@
         },
         {
           "class": "DepictionHeaderView",
-          "title": "What's New in 1.1.3"
+          "title": "What's New in 1.1.4"
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- **Fixed:** Crest closed when a song ended with the phone locked, if the next song's file couldn't be opened at that moment. On Repeat One the song now plays again, and any other next song is tried again every few seconds while the current one plays. Thanks to EpicFrisian for the crash logs."
+          "markdown": "- **Customize:** one page for how Crest looks, with a live preview: layout, colours, background, the buttons under the keys, the mini player, Home and album pages. Share your setup as a skin.\n- **Three new Now Playing layouts:** Deck, Stage (the song on a big LCD) and Full Bleed (the cover edge to edge), next to Minimal.\n- **Album pages and Home in each cover's colours,** with full-bleed album covers and a Last Played card on Home.\n- **Library:** Album Artists, Years and Composers tabs, filters and sorting for albums, artist pages with your most played songs, and an A–Z index.\n- **Search** by format, Hi-Res, decade, Favourites or Unplayed, inside saved lyrics, and save a search as a smart playlist.\n- **Up Next:** Undo, Select, Save as Playlist, a sleep timer, and **Keep Playing**: similar songs from your own library when the queue runs out.\n- **EQ for a song, album, folder or genre,** a volume limit per output, and Fade on Pause.\n- **Skins for the whole app** (Get Skins in Settings), CD and vinyl cover shapes, Lock Screen widgets, and backup and restore.\n- **CarPlay rebuilt.** Settings, Customize and album pages open quicker, and lists scroll without hitches.\n- **Fixed:** a song you hadn't played before started 6–10 dB louder than the rest, and a file with old-style tags or a damaged header could crash Crest on every launch. Everything is in the Changelog tab."
         },
         {
           "class": "DepictionHeaderView",
@@ -102,7 +102,7 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- **iOS 15 to 27.** Rootless and RootHide jailbreaks.\n- 1.1.3 was tested on an iPhone XR (iOS 16.0.3); the fix isn't tested on a locked iOS 15 phone yet. 1.1.2 was tested on the same XR, and Settings at a 4-inch iPhone's width (not on a real one yet). 1.1.0 also launched in an iOS 18.6.2 virtual iPhone; earlier versions were tested on an iPhone 7 (iOS 15.8.6), an iPhone 11 Pro Max (iOS 16.2), an iPhone SE 2nd gen (iOS 17.5.1) and an iPhone 11 Pro (iOS 18).\n- No jailbreak? The TrollStore and sideload versions are on [GitHub](https://github.com/Jond-ie/crest/releases). They add music with Wi-Fi Transfer only, for now.\n- If it ever sends your phone to Safe Mode, open Sileo (it still works there) and uninstall it. Then [tell me](https://github.com/Jond-ie/crest/issues)."
+          "markdown": "- **iOS 15 to 27.** Rootless and RootHide jailbreaks.\n- 1.1.4 was tested on an iPhone XR (iOS 16.0.3, Rootless): every screen and Crest’s built-in self-test. It also installed, launched and passed the self-test in iOS 18.6.2, 26.6.2 and 27.0.1 virtual iPhones (RootHide). Not tested on iOS 15 or 17 yet. 1.1.0 also launched in an iOS 18.6.2 virtual iPhone; earlier versions were tested on an iPhone 7 (iOS 15.8.6), an iPhone 11 Pro Max (iOS 16.2), an iPhone SE 2nd gen (iOS 17.5.1) and an iPhone 11 Pro (iOS 18).\n- No jailbreak? The TrollStore and sideload versions are on [GitHub](https://github.com/Jond-ie/crest/releases). They add music with Wi-Fi Transfer only, for now.\n- If it ever sends your phone to Safe Mode, open Sileo (it still works there) and uninstall it. Then [tell me](https://github.com/Jond-ie/crest/issues)."
         },
         {
           "class": "DepictionHeaderView",
@@ -110,7 +110,7 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- **Add music** with Library → Add from Files, with Wi-Fi Transfer from a computer on the same network, or by putting it in **On My iPhone → Crest Music** in the Files app.\n- **Apple Music subscription downloads** can't play: Apple locks them to the Music app. Songs synced from a computer, bought on iTunes or uploaded to iCloud Music Library work.\n- **CarPlay** is built in but hasn't been tried in a real car yet. If you try it, [tell me](https://github.com/Jond-ie/crest/issues) how it goes.\n- **A song won't play or sounds wrong?** [Open an issue](https://github.com/Jond-ie/crest/issues) with your build (.deb, .tipa or .ipa), iOS version and the file's format (Crest shows it under Get Info)."
+          "markdown": "- **Add music** with Library → Add from Files, with Wi-Fi Transfer from a computer on the same network, or by putting it in **On My iPhone → Crest Music** in the Files app.\n- **Apple Music subscription downloads** can't play: Apple locks them to the Music app. Songs synced from a computer, bought on iTunes or uploaded to iCloud Music Library work.\n- **CarPlay** is built in but hasn't been tried in a real car yet. If you try it, [tell me](https://github.com/Jond-ie/crest/issues) how it goes.\n- **A song won't play or sounds wrong?** [Open an issue](https://github.com/Jond-ie/crest/issues) with your build (.deb, .tipa or .ipa), iOS version and the file's format (Crest shows it under Get Info).\n- **TrollStore:** the TrollStore file is now its own app. Coming from `Crest_1.1.3.tipa`: install the new file and open it once; it copies in your library, playlists and settings. Check them, then delete the old Crest. Coming from `Crest_1.1.3-ts.tipa`, it updates in place.\n- **Skins from 1.1.3 and earlier** still open; their pictures and fonts are left out. The Classic (iPod) skin is gone."
         },
         {
           "class": "DepictionHeaderView",
@@ -126,6 +126,14 @@
       "tabname": "Changelog",
       "class": "DepictionStackView",
       "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "1.1.4"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**New**\n\n- **Customize:** one page for how Crest looks, with a live preview. Layout, colours, background, the buttons under the keys, the mini player, Home's shelves and album pages. Choices the current layout doesn't use are dimmed, with a line saying why. Share as Skin turns your setup into a .crestskin file.\n- **Three Now Playing layouts:** Deck (an acrylic faceplate), Stage (the song on a big LCD with a dot-matrix waveform) and Full Bleed (the cover edge to edge), next to Minimal.\n- **Player buttons:** pick up to five tools for the row under the keys and put them in any order. The round keys can be five, three, or skip back 15 / forward 30 seconds for mixes and audiobooks.\n- **Home:** a Last Played card in the album's colours, shelves in any order, any smart playlist as a shelf, Pinned as a quick grid.\n- **Library:** Album Artists, Years and Composers tabs; albums filtered, sorted and shown as a list; artist pages with your most played songs; an A–Z index on long lists.\n- **Album pages:** each one takes its colours from the cover. Full Bleed runs the cover edge to edge; once you scroll, a bar with the cover and title takes over the top. Disc headings and more by the artist.\n- **Search:** filters for format, Hi-Res, decade, Favourites and Unplayed; search inside saved lyrics; save a search as a smart playlist.\n- **Up Next:** Undo, Select, Save as Playlist, By Album, a sleep timer key, and **Keep Playing**: when the queue runs out, similar songs from your own library carry on. Nothing is sent online.\n- **Automatic playlists:** Favourites, Most Played, Recently Played, Recently Added, Never Played, Long Tracks and Hi-Res.\n- **EQ for a song, album, folder or genre**, and a **volume limit per output**.\n- **Fade on Pause**, **hold Previous or Next to seek**, **Resume When Headphones Return** (off by default).\n- **Skins for the whole app**, with Get Skins in Settings. Skins are colours and choices only: Crest no longer loads pictures or fonts from them.\n- **Cover shapes:** a CD, or a vinyl record that turns while the song plays.\n- **Widgets:** Cover, Pinned and LCD Line for the Lock Screen (iOS 16 and later).\n- **Back up and restore** settings and library to one .crestbackup file. **Shortcuts** through crest:// links.\n- **If Crest crashes,** it says so on the next launch and offers a report to share. Nothing is sent by itself.\n\n**Changed**\n\n- **CarPlay** rebuilt: shuffle and repeat show their state, the playing song is marked, playlists and pins update as you change them, and connecting mid-song opens Now Playing.\n- Opening and closing Now Playing is quicker and follows your finger on a pull-down. Settings, Customize and album pages open quicker, and lists scroll without hitches.\n- Searching a big library is about twice as fast, sorting by title three times as fast (measured with 50,000 songs).\n- Text follows the Text Size setting; VoiceOver reads the song position and the round buttons by name; Reduce Motion stops sliding, spinning and bouncing.\n- Removed: the Classic (iPod) skin.\n\n**Fixed**\n\n- A song you hadn't played before started 6–10 dB louder than the rest (crest#15).\n- A FLAC or Opus file with old-style tags or a damaged header could crash Crest on every launch.\n- Surround files whose sample rate had to change could crash Crest.\n- A song that won't open is skipped with a message instead of stopping the queue.\n- After a call, music only carries on if it was playing before it.\n- Opening Crest from a widget, a link or a skin file while it was closed only opened the app.\n- Picking a file (AutoEQ import, a cover, a skin) did nothing on some jailbreak installs.\n- The visualizer and VU needles ran about 0.2 s ahead of the sound on Bluetooth and in the car."
+        },
         {
           "class": "DepictionHeaderView",
           "title": "1.1.3"
