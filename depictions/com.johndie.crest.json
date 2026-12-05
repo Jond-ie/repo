@@ -12,7 +12,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Version",
-          "text": "1.1.6",
+          "text": "1.1.7",
           "_sync": "compat"
         },
         {
@@ -90,11 +90,11 @@
         },
         {
           "class": "DepictionHeaderView",
-          "title": "What's New in 1.1.6"
+          "title": "What's New in 1.1.7"
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- **Fixed:** on an album page with the Centred cover, a strip of the blurred cover no longer stays over Home for a moment after you go back.\n- The sideload and TrollStore versions (on GitHub) use the whole inner screen of the iPhone Duo again; 1.1.5 showed them at normal iPhone size there. iOS 26 keeps the 1.1.5 fix.\n- 1.1.5 added Get Info as a player button and cover gesture, an album ⋯ menu, Artist Separators, Look for New Music on Open, Visualizer settings and the sample rate in Song Info."
+          "markdown": "- **Fixed:** on iOS 18, Crest could close every time a song by one particular artist started. Saving that song's cover for the widget failed, and Crest didn't recover. Covers are now saved in a simpler format, and one that still can't be saved is skipped.\n- **Crossfade Inside Albums** (Settings → Crossfade): when one album plays in order, its songs follow each other without a gap, as the album was made. Turn this on to crossfade or Automix them too. Off by default.\n- 1.1.6 fixed going back from Centred album pages and the iPhone Duo inner screen for the sideload and TrollStore versions."
         },
         {
           "class": "DepictionHeaderView",
@@ -102,7 +102,7 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- **iOS 15 to 27.** Rootless and RootHide jailbreaks.\n- 1.1.6 was checked in an iOS 26.6.2 virtual iPhone (RootHide): going back from Centred album pages. 1.1.5 was checked in an iOS 26.6.2 virtual iPhone (RootHide): Search, album pages, the new settings and Song Info. 1.1.4 was tested on an iPhone XR (iOS 16.0.3, Rootless): every screen and Crest’s built-in self-test. It also installed, launched and passed the self-test in iOS 18.6.2, 26.6.2 and 27.0.1 virtual iPhones (RootHide). Not tested on iOS 15 or 17 yet. 1.1.0 also launched in an iOS 18.6.2 virtual iPhone; earlier versions were tested on an iPhone 7 (iOS 15.8.6), an iPhone 11 Pro Max (iOS 16.2), an iPhone SE 2nd gen (iOS 17.5.1) and an iPhone 11 Pro (iOS 18).\n- No jailbreak? The TrollStore and sideload versions are on [GitHub](https://github.com/Jond-ie/crest/releases). They add music with Wi-Fi Transfer only, for now.\n- If it ever sends your phone to Safe Mode, open Sileo (it still works there) and uninstall it. Then [tell me](https://github.com/Jond-ie/crest/issues)."
+          "markdown": "- **iOS 15 to 27.** Rootless and RootHide jailbreaks.\n- 1.1.7 was checked on an iPhone XR (iOS 16.0.3, Rootless) and in an iOS 18.6.2 virtual iPhone (RootHide): Crossfade Inside Albums and saving covers, by Crest's built-in self-test. 1.1.6 was checked in an iOS 26.6.2 virtual iPhone (RootHide): going back from Centred album pages. 1.1.5 was checked in an iOS 26.6.2 virtual iPhone (RootHide): Search, album pages, the new settings and Song Info. 1.1.4 was tested on an iPhone XR (iOS 16.0.3, Rootless): every screen and Crest’s built-in self-test. It also installed, launched and passed the self-test in iOS 18.6.2, 26.6.2 and 27.0.1 virtual iPhones (RootHide). Not tested on iOS 15 or 17 yet. 1.1.0 also launched in an iOS 18.6.2 virtual iPhone; earlier versions were tested on an iPhone 7 (iOS 15.8.6), an iPhone 11 Pro Max (iOS 16.2), an iPhone SE 2nd gen (iOS 17.5.1) and an iPhone 11 Pro (iOS 18).\n- No jailbreak? The TrollStore and sideload versions are on [GitHub](https://github.com/Jond-ie/crest/releases). They add music with Wi-Fi Transfer only, for now.\n- If it ever sends your phone to Safe Mode, open Sileo (it still works there) and uninstall it. Then [tell me](https://github.com/Jond-ie/crest/issues)."
         },
         {
           "class": "DepictionHeaderView",
@@ -126,6 +126,14 @@
       "tabname": "Changelog",
       "class": "DepictionStackView",
       "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "1.1.7"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**New**\n\n- **Crossfade Inside Albums** (Settings → Crossfade): when one album plays in order, its songs follow each other without a gap, as the album was made. Turn this on to crossfade or Automix them too. Off by default (crest#20). The Deck's Transition hint mentions the album rule.\n\n**Fixed**\n\n- Playing a song whose cover iOS couldn't save as a small JPEG (for the widget, the Watch, downloaded artwork or Edit Album Info) closed Crest on iOS 18. Covers are now saved as plain sRGB pictures, and a cover that still can't be saved is skipped instead (crest#23)."
+        },
         {
           "class": "DepictionHeaderView",
           "title": "1.1.6"
