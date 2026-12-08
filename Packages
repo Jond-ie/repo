@@ -1287,6 +1287,46 @@ Depiction: https://jond-ie.github.io/repo/depictions/com.johndie.pulloverpro-roo
 Name: PullOver Pro
 SileoDepiction: https://jond-ie.github.io/repo/depictions/com.johndie.pulloverpro-rootless.json
 
+Package: com.johndie.sieve
+Version: 1.0.0~beta1
+Architecture: iphoneos-arm64
+Maintainer: Jond_ie
+Depends: firmware (>= 15.0)
+Conflicts: local.rethink.ios
+Replaces: local.rethink.ios
+Filename: debs/com.johndie.sieve_1.0.0~beta1_iphoneos-arm64.deb
+Size: 13089368
+MD5sum: 60ec23629b5af3fb4e2d9ebe41940641
+SHA1: 365e16021c0b3ced709691ed3c170bead7e9b701
+SHA256: 9dfcece8697f5865951cffb7990b37c4a068dd2e338b4e07ee481040e23bb947
+Section: Applications
+Description: Per-app firewall for Wi-Fi and cellular, ad and tracker blocking by DNS on the iPhone, and a per-app VPN through SOCKS5, HTTP, WireGuard or Tor.
+Author: Jond_ie
+Depiction: https://jond-ie.github.io/repo/depictions/com.johndie.sieve.html
+Icon: https://jond-ie.github.io/repo/assets/sieve.png
+Name: Sieve
+SileoDepiction: https://jond-ie.github.io/repo/depictions/com.johndie.sieve.json
+
+Package: com.johndie.sieve
+Version: 1.0.0~beta1
+Architecture: iphoneos-arm64e
+Maintainer: Jond_ie
+Depends: firmware (>= 15.0)
+Conflicts: local.rethink.ios
+Replaces: local.rethink.ios
+Filename: debs/com.johndie.sieve_1.0.0~beta1_iphoneos-arm64e.deb
+Size: 13088352
+MD5sum: 065ec4a7edb4fc61d480789fd6a5348d
+SHA1: d6b4ab259daca96a9841c80ed42fd02cb6d54fdc
+SHA256: fed1b2694597c55b071765ae4b6077c82ddb146621f3dd72332b673c0162460b
+Section: Applications
+Description: Per-app firewall for Wi-Fi and cellular, ad and tracker blocking by DNS on the iPhone, and a per-app VPN through SOCKS5, HTTP, WireGuard or Tor.
+Author: Jond_ie
+Depiction: https://jond-ie.github.io/repo/depictions/com.johndie.sieve.html
+Icon: https://jond-ie.github.io/repo/assets/sieve.png
+Name: Sieve
+SileoDepiction: https://jond-ie.github.io/repo/depictions/com.johndie.sieve.json
+
 Package: com.johndie.slaplock
 Version: 0.2.0~beta1-2
 Architecture: iphoneos-arm64

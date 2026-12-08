@@ -1,0 +1,96 @@
+{
+  "class": "DepictionTabView",
+  "tabs": [
+    {
+      "tabname": "Details",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "## Sieve\n\n**A per-app firewall, a DNS ad blocker and a per-app VPN in one app.**\n\n- **Firewall:** turn off Wi-Fi, cellular or both for any app. Rules for all apps can also block apps in the background, while the phone is locked, or new apps until you allow them.\n- **DNS:** ads and trackers are blocked by name for the whole phone, using Rethink DNS blocklists stored on the iPhone. Other lookups go to Cloudflare and Quad9 over HTTPS, or to a server you pick.\n- **VPN:** each app goes direct, through a SOCKS5 or HTTP proxy, WireGuard or Tor, or is blocked. IPv4 and IPv6. Tor bridges (obfs4, WebTunnel, meek) are built in.\n- **Activity:** every lookup and connection, by app."
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Version",
+          "text": "1.0.0~beta1",
+          "_sync": "compat"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Jailbreak",
+          "text": "Rootless, RootHide",
+          "_sync": "compat"
+        },
+        {
+          "class": "DepictionScreenshotsView",
+          "itemCornerRadius": 8,
+          "itemSize": "{160, 346}",
+          "screenshots": [
+            {
+              "url": "https://jond-ie.github.io/repo/screenshots/sieve/firewall.png",
+              "accessibilityText": "Firewall: Books blocked on Wi-Fi and cellular, App Store on cellular only"
+            },
+            {
+              "url": "https://jond-ie.github.io/repo/screenshots/sieve/dns.png",
+              "accessibilityText": "DNS Protection on, with today's lookups and blocked count"
+            },
+            {
+              "url": "https://jond-ie.github.io/repo/screenshots/sieve/activity.png",
+              "accessibilityText": "Activity: blocked lookups and the blocklists that matched them"
+            },
+            {
+              "url": "https://jond-ie.github.io/repo/screenshots/sieve/vpn.png",
+              "accessibilityText": "VPN connected, with a Tor proxy and recent connections"
+            }
+          ]
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "What's New in 1.0.0~beta1"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "First public beta. The beta is to find out where Sieve works: if you try it, send your iPhone and iOS version with the **Works on my iPhone** form on [GitHub](https://github.com/Jond-ie/sieve/issues/new/choose), whether it worked or not."
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "Works on"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **iOS 15 to 27**, Rootless and RootHide jailbreaks. Nothing else to install.\n- I tested it on an iPhone XR (iOS 16.0.3, Dopamine, Rootless) and on iOS 18.6.2, 26.6.2 and 27.0.1 vphones (RootHide).\n- Not tested yet: iOS 15 and 17, and real phones on iOS 18, 26 or 27. Wi-Fi-only rules were only checked on the XR, because the vphones have no Wi-Fi."
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "Good to know"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- If the firewall or the DNS service stops, every app is allowed and the phone goes back to your network's DNS. Removing Sieve takes its rules, DNS settings and tunnel with it.\n- Wi-Fi and cellular rules don't cover traffic an app sends through the VPN. A VPN route of Block does.\n- Tor only carries TCP, so UDP from apps routed through Tor is blocked. Their website names are still looked up with your DNS settings, not through Tor.\n- While DNS Protection is on, iCloud Private Relay is turned off on that network, because Safari would otherwise skip the blocklists. There's a switch for this in DNS.\n- Sieve only contacts the DNS servers you use, Rethink DNS's server for the blocklists (once a day while DNS Protection is on), the proxies you add and the Tor network if you use Tor. It has no analytics."
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "Credits"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Based on **Rethink DNS + Firewall** by **Celzero**. Sieve isn't made by or affiliated with Celzero. Blocklists by Rethink DNS and the list maintainers they compile. Built with AdGuard's dnsproxy, Google's gVisor, wireguard-go, Tor, lyrebird, OpenSSL and libevent. Every licence is in the app under Settings → Credits & Licences.\n\nSieve is free and closed source. The parts under the Mozilla Public License are [published here](https://github.com/Jond-ie/sieve/tree/main/mpl).\n\n[Report a problem](https://github.com/Jond-ie/sieve/issues) · [@Jond_ie on X](https://x.com/Jond_ie)"
+        }
+      ]
+    },
+    {
+      "tabname": "Changelog",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "1.0.0~beta1"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "First public beta. The beta is to find out where Sieve works: if you try it, send your iPhone and iOS version with the **Works on my iPhone** form on [GitHub](https://github.com/Jond-ie/sieve/issues/new/choose), whether it worked or not."
+        }
+      ]
+    }
+  ]
+}

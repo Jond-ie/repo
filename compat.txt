@@ -23,3 +23,4 @@ com.scrub.exif                  15-27    ok      rootless roothide
 com.crossfade.music             15-16   ok   rootless roothide
 com.johndie.eqelinker           15-27    ok      rootless roothide
 com.johndie.ccsupport18         18-27      ok   rootless
+com.johndie.sieve               15-27    ok      rootless roothide
