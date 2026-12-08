@@ -7,12 +7,12 @@
       "views": [
         {
           "class": "DepictionMarkdownView",
-          "markdown": "## Crest\n\n**A music player for your own songs** that plays them exactly as good as the files are. It looks like hi-fi gear, not an Apple Music copy.\n\n- **Plays almost anything:** FLAC, ALAC, WAV, MP3, AAC, Opus, DSD, CUE sheets and more.\n- **Bit-Perfect mode:** nothing changes the sound between the file and your headphones or DAC.\n- **Gapless, crossfade and Automix,** which blends songs on the beat.\n- **EQ for each output:** your speaker, AirPods, DAC and car each keep their own EQ, and Crest switches for you. AutoEQ import included.\n- **Lyrics, smart playlists, scrobbling** (Last.fm, ListenBrainz), CarPlay and a widget.\n\n[Everything it can do](https://jond-ie.github.io/repo/crest/)"
+          "markdown": "## Crest\n\n**A music player for your own songs** that plays them exactly as good as the files are. It looks like hi-fi gear, not an Apple Music copy.\n\n- **Plays almost anything:** FLAC, ALAC, WAV, MP3, AAC, Opus, DSD, CUE sheets and more.\n- **Bit-Perfect mode:** nothing changes the sound between the file and your headphones or DAC.\n- **Gapless, crossfade and Automix,** which blends songs on the beat.\n- **EQ for each output:** your speaker, AirPods, DAC and car each keep their own EQ, and Crest switches for you. AutoEQ import included.\n- **Audiobooks** with chapters, your place kept and a speed for each book.\n- **Lyrics, smart playlists, scrobbling** (Last.fm, ListenBrainz), CarPlay and a widget.\n\n[Everything it can do](https://jond-ie.github.io/repo/crest/)"
         },
         {
           "class": "DepictionTableTextView",
           "title": "Version",
-          "text": "1.1.8",
+          "text": "1.1.9",
           "_sync": "compat"
         },
         {
@@ -39,12 +39,20 @@
               "accessibilityText": "Full Bleed layout: the cover edge to edge"
             },
             {
+              "url": "https://jond-ie.github.io/repo/screenshots/crest/book.png",
+              "accessibilityText": "An audiobook playing: the chapter title, Chapter 1 of 5 under the progress bar, 15 s and 30 s skip keys, the next chapters below"
+            },
+            {
+              "url": "https://jond-ie.github.io/repo/screenshots/crest/books.png",
+              "accessibilityText": "The Books tab: a book with its author and the time left"
+            },
+            {
               "url": "https://jond-ie.github.io/repo/screenshots/crest/album.png",
               "accessibilityText": "Album page in its cover's colours, the cover edge to edge"
             },
             {
               "url": "https://jond-ie.github.io/repo/screenshots/crest/home.png",
-              "accessibilityText": "Home: Last Played card with Resume and Shuffle, pinned albums, recently played"
+              "accessibilityText": "Home: Play All and Shuffle All, listening time and library numbers, pinned albums, recently played"
             },
             {
               "url": "https://jond-ie.github.io/repo/screenshots/crest/albums.png",
@@ -61,6 +69,10 @@
             {
               "url": "https://jond-ie.github.io/repo/screenshots/crest/customize.png",
               "accessibilityText": "Customize: layouts, skins and colours with a live preview"
+            },
+            {
+              "url": "https://jond-ie.github.io/repo/screenshots/crest/settings.png",
+              "accessibilityText": "Settings in four groups: Look, Music, Connections and Crest"
             }
           ]
         },
@@ -90,11 +102,11 @@
         },
         {
           "class": "DepictionHeaderView",
-          "title": "What's New in 1.1.8"
+          "title": "What's New in 1.1.9"
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- **Fixed:** with Look for New Music on Open turned off, Crest still read every music folder at launch if any album was split by a CUE sheet. It now opens straight to your saved library (crest#25).\n- **Fixed:** tapping Copy in the \"Crest closed unexpectedly\" share sheet could close Crest later. Use the new Copy Report button instead, which copies the report as plain text (crest#24)."
+          "markdown": "- **Audiobooks:** .m4b books get a Books tab and stay out of your music lists. A book keeps its place even if you play music in between. The player and Lock Screen show the chapter, ◀◀ and ▶▶ move by chapter, the skip keys jump 15 s back and 30 s ahead, and Sleep Timer can stop at the end of a chapter. Speed (0.75× to 2×) is kept for each book.\n- **Home** has Play All, Shuffle All and your listening time. **Skins** can be edited, reset or saved as a new skin with a long-press. **Settings** is in four groups.\n- **Fixed:** with Look for New Music on Open off, Crest still showed \"Scanning…\" at every launch and rebuilt the Folders view, which was slow on big libraries (crest#25). Paste works in Get Info again on the jailbreak build.\n- [Full changelog](https://github.com/Jond-ie/crest/blob/main/CHANGELOG.md)"
         },
         {
           "class": "DepictionHeaderView",
@@ -102,7 +114,7 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- **iOS 15 to 27.** Rootless and RootHide jailbreaks.\n- 1.1.8 was checked on an iPhone XR (iOS 16.0.3, Rootless): opening with the saved library when an album uses a CUE sheet, the crash report buttons and Crest's built-in self-test. 1.1.7 was checked on an iPhone XR (iOS 16.0.3, Rootless) and in an iOS 18.6.2 virtual iPhone (RootHide): Crossfade Inside Albums and saving covers, by Crest's built-in self-test. 1.1.6 was checked in an iOS 26.6.2 virtual iPhone (RootHide): going back from Centred album pages. 1.1.5 was checked in an iOS 26.6.2 virtual iPhone (RootHide): Search, album pages, the new settings and Song Info. 1.1.4 was tested on an iPhone XR (iOS 16.0.3, Rootless): every screen and Crest’s built-in self-test. It also installed, launched and passed the self-test in iOS 18.6.2, 26.6.2 and 27.0.1 virtual iPhones (RootHide). Not tested on iOS 15 or 17 yet. 1.1.0 also launched in an iOS 18.6.2 virtual iPhone; earlier versions were tested on an iPhone 7 (iOS 15.8.6), an iPhone 11 Pro Max (iOS 16.2), an iPhone SE 2nd gen (iOS 17.5.1) and an iPhone 11 Pro (iOS 18).\n- No jailbreak? The TrollStore and sideload versions are on [GitHub](https://github.com/Jond-ie/crest/releases). They add music with Wi-Fi Transfer only, for now.\n- If it ever sends your phone to Safe Mode, open Sileo (it still works there) and uninstall it. Then [tell me](https://github.com/Jond-ie/crest/issues)."
+          "markdown": "- **iOS 15 to 27.** Rootless and RootHide jailbreaks.\n- 1.1.9 was checked on an iPhone XR (iOS 16.0.3, Rootless): the Books tab, chapters, Up Next, the new menus, paste in Get Info and Crest's built-in self-test. The RootHide build wasn't run on a phone this time. 1.1.8 was checked on an iPhone XR (iOS 16.0.3, Rootless): opening with the saved library when an album uses a CUE sheet, the crash report buttons and Crest's built-in self-test. 1.1.7 was checked on an iPhone XR (iOS 16.0.3, Rootless) and in an iOS 18.6.2 virtual iPhone (RootHide): Crossfade Inside Albums and saving covers, by Crest's built-in self-test. 1.1.6 was checked in an iOS 26.6.2 virtual iPhone (RootHide): going back from Centred album pages. 1.1.5 was checked in an iOS 26.6.2 virtual iPhone (RootHide): Search, album pages, the new settings and Song Info. 1.1.4 was tested on an iPhone XR (iOS 16.0.3, Rootless): every screen and Crest’s built-in self-test. It also installed, launched and passed the self-test in iOS 18.6.2, 26.6.2 and 27.0.1 virtual iPhones (RootHide). Not tested on iOS 15 or 17 yet. 1.1.0 also launched in an iOS 18.6.2 virtual iPhone; earlier versions were tested on an iPhone 7 (iOS 15.8.6), an iPhone 11 Pro Max (iOS 16.2), an iPhone SE 2nd gen (iOS 17.5.1) and an iPhone 11 Pro (iOS 18).\n- No jailbreak? The TrollStore and sideload versions are on [GitHub](https://github.com/Jond-ie/crest/releases). They add music with Wi-Fi Transfer only, for now.\n- If it ever sends your phone to Safe Mode, open Sileo (it still works there) and uninstall it. Then [tell me](https://github.com/Jond-ie/crest/issues)."
         },
         {
           "class": "DepictionHeaderView",
@@ -126,6 +138,14 @@
       "tabname": "Changelog",
       "class": "DepictionStackView",
       "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "1.1.9"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**New**\n\n- **Home:** one Play All and one Shuffle All, then a stats panel: your listening time with a bar per day or month, next to up to three library numbers. Choose the time (All Time, Last 7 Days, Last 30 Days, This Year) and the numbers in Customize → Home. Tap the panel for Your Listening.\n- **Home:** the Last Played card is off, because the mini player already shows that song. Turn it back on in Customize → Home → Shelves. Your Library now sits at the top, and Pinned shows covers like the other shelves. With nothing pinned, Pinned shows a one-line tip on how to pin; × closes it for good.\n- **Audiobooks:** .m4b files are read, and a Books tab appears once you have a book. Books stay out of Albums, Artists, Songs, Search, Home and the stats; they only show in Books. A book picks up where you stopped, even in a book split over several files, and the player's ⋯ menu lists its chapters.\n- **Chapters in the player:** a book with chapters shows the chapter's name in the player, the mini player and on the Lock Screen, and the progress bar and times cover the chapter. Up Next lists the chapters still to come (tap one to go there), on the player and on the full Up Next screen, and Lyrics shows the whole chapter list.\n- **A book keeps its place:** switch to music and come back whenever you like. Only finishing a book clears its place; restarting it by accident no longer does, and lots of long songs can't push it out.\n- **Book controls:** ◀◀ and ▶▶ step through chapters (◀◀ goes to the start of the chapter first). The skip buttons jump 15 s back and 30 s ahead. Sleep Timer has **End of Chapter**. **Speed** (0.75× to 2×) in the ⋯ menu is kept per book, and music keeps its own. After a pause of 10 minutes or more, a book steps back 10 seconds so you can find your place.\n- **Up Next:** swipe up on the Up Next tray under the player to open the full Up Next screen. For a book it shows the chapter you're in and how many chapters and how much time are left.\n- **Pasting works** in Get Info and every other text field (jailbreak build).\n- **Tidier ⋯ menu and Customize:** VU Meters shows only on Deck, Bookmarks only for books and long tracks, and Signal Path only where the format line can't be tapped. Customize has far less explanatory text, and the Minimal options show only on Minimal.\n- **Skins:** the list shows a small preview of each skin. Long-press one to edit its colours, reset it, save it as a new skin, share it or delete it. Turning a skin off or resetting it can be undone for a few seconds.\n- **Settings** is split into pages: Look, Music, Connections and Crest.\n- **Minimal:** Hide Buttons and Cover Edge to Edge, in Customize (crest#27).\n- The selected tab in the tab bar is easier to see.\n\n**Fixed**\n\n- With **Look for New Music on Open** off, Crest still showed \"Scanning…\" at every launch and rebuilt the Folders view, which took a long time on big libraries. It now opens straight to the saved library (crest#25).\n- **Full Bleed album pages:** long album titles are smaller and wrap to two lines instead of running off the screen (crest#26).\n- Changing the layout or a colour while a skin was on turned the skin off or undid your changes to it.\n- Settings didn't show a change made somewhere else (a skin, a Customize option) until you closed and reopened it.\n- The queue could be lost if Crest was closed before it finished loading your library.\n- With Shuffle and Repeat All on, Next at the end of the queue started the same order again. It reshuffles now.\n- Turning Shuffle on during the last song, then off again later, brought back an old order.\n- Changing Crossfade length or Crossfade Inside Albums while a song played could cut the next song short.\n- A song whose length couldn't be read counted as played the moment it started. It now counts after 4 minutes.\n- Albums with a different artist on each song (compilations) now play without gaps between songs.\n- Wi-Fi Transfer waits longer after each round of wrong PINs.\n- Jumping somewhere while paused (a chapter, a bookmark) and then closing Crest brought you back to the old spot.\n- The Bookmarks list in the ⋯ menu read from the last bookmark up, and the Sleep Timer list from 90 minutes down.\n- Tapping a book in Books while it was already loaded started it again from the beginning.\n- **Play from the Start** on a book now clears its saved place in every part of the book, so it really starts over. Bookmarks stay.\n- A pinned book showed on Home and the CarPlay Home screen. On a book, the ⋯ menu says Go to Book and has no Pin.\n- Restoring a backup on a phone whose music folder sits somewhere else lost book places, bookmarks and book speeds.\n- Album EQ presets could be lost when Crest updated how it names albums.\n- If copying your library from the old version failed, Crest never tried again.\n- Dragging the Crossfade slider while a song played could make the app stutter.\n- A crash caused by running out of stack left no crash report.\n- After you saved new tags in Get Info, the player, the mini player and the Lock Screen kept the song's old title until the next song."
+        },
         {
           "class": "DepictionHeaderView",
           "title": "1.1.8"
