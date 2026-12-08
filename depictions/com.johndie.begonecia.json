@@ -42,7 +42,7 @@
         },
         {
           "class": "DepictionHeaderView",
-          "title": "Light by design"
+          "title": "How it's built"
         },
         {
           "class": "DepictionMarkdownView",
