@@ -7,7 +7,7 @@
       "views": [
         {
           "class": "DepictionMarkdownView",
-          "markdown": "## Crest\n\n**A music player for your own songs** that plays them exactly as good as the files are. It looks like hi-fi gear, not an Apple Music copy.\n\n- **Plays almost anything:** FLAC, ALAC, WAV, MP3, AAC, Opus, DSD, CUE sheets and more.\n- **Bit-Perfect mode:** nothing changes the sound between the file and your headphones or DAC.\n- **Gapless, crossfade and Automix,** which blends songs on the beat.\n- **EQ for each output:** your speaker, AirPods, DAC and car each keep their own EQ, and Crest switches for you. AutoEQ import included.\n- **Audiobooks** with chapters, your place kept and a speed for each book.\n- **Lyrics, smart playlists, scrobbling** (Last.fm, ListenBrainz), CarPlay and a widget.\n\n[Everything it can do](https://jond-ie.github.io/repo/crest/)"
+          "markdown": "## Crest\n\n**A music and audiobook player for the files on your phone.** Each song plays at its own sample rate. No streaming, no account, no analytics.\n\n- **Plays almost anything:** FLAC, ALAC, WAV, MP3, AAC, Opus, DSD, CUE sheets and more.\n- **Bit-Perfect mode:** nothing changes the sound between the file and your headphones or DAC.\n- **Gapless, crossfade and Automix,** which blends songs on the beat.\n- **EQ for each output:** your speaker, AirPods, DAC and car each keep their own EQ, and Crest switches for you. AutoEQ import included.\n- **Audiobooks** with chapters, your place kept and a speed for each book.\n- **Lyrics, smart playlists, scrobbling** (Last.fm, ListenBrainz), CarPlay and a widget.\n\n[Everything it can do](https://jond-ie.github.io/repo/crest/)"
         },
         {
           "class": "DepictionTableTextView",
@@ -27,48 +27,28 @@
           "itemSize": "{160, 346}",
           "screenshots": [
             {
-              "url": "https://jond-ie.github.io/repo/screenshots/crest/player.png",
-              "accessibilityText": "Now Playing in the Deck layout: acrylic panel, dot-matrix display, aluminium keys"
-            },
-            {
-              "url": "https://jond-ie.github.io/repo/screenshots/crest/stage.png",
-              "accessibilityText": "Stage layout: the song on a big LCD with a dot-matrix waveform"
-            },
-            {
-              "url": "https://jond-ie.github.io/repo/screenshots/crest/fullbleed.png",
-              "accessibilityText": "Full Bleed layout: the cover edge to edge"
+              "url": "https://jond-ie.github.io/repo/screenshots/crest/home.png",
+              "accessibilityText": "Home: Play All and Shuffle All, listening time, library numbers, a pinned album and Recently Played"
             },
             {
               "url": "https://jond-ie.github.io/repo/screenshots/crest/book.png",
-              "accessibilityText": "An audiobook playing: the chapter title, Chapter 1 of 5 under the progress bar, 15 s and 30 s skip keys, the next chapters below"
+              "accessibilityText": "An audiobook playing: the chapter title, Chapter 1 of 5, 15 s and 30 s skip keys, the next chapters below"
+            },
+            {
+              "url": "https://jond-ie.github.io/repo/screenshots/crest/book-upnext.png",
+              "accessibilityText": "Up Next for a book: 4 more chapters, 1 h 20 m, each chapter with its length"
             },
             {
               "url": "https://jond-ie.github.io/repo/screenshots/crest/books.png",
               "accessibilityText": "The Books tab: a book with its author and the time left"
             },
             {
-              "url": "https://jond-ie.github.io/repo/screenshots/crest/album.png",
-              "accessibilityText": "Album page in its cover's colours, the cover edge to edge"
+              "url": "https://jond-ie.github.io/repo/screenshots/crest/skins.png",
+              "accessibilityText": "Skins: four installed skins, Get Skins and Install from Files"
             },
             {
-              "url": "https://jond-ie.github.io/repo/screenshots/crest/home.png",
-              "accessibilityText": "Home: Play All and Shuffle All, listening time and library numbers, pinned albums, recently played"
-            },
-            {
-              "url": "https://jond-ie.github.io/repo/screenshots/crest/albums.png",
-              "accessibilityText": "Library: Albums, Artists, Songs, Playlists and Genres tabs over the album grid"
-            },
-            {
-              "url": "https://jond-ie.github.io/repo/screenshots/crest/artist.png",
-              "accessibilityText": "Artist page: picture, Play and Shuffle, top songs, albums"
-            },
-            {
-              "url": "https://jond-ie.github.io/repo/screenshots/crest/deck-tone.png",
-              "accessibilityText": "The Deck: EQ curve, knobs, presets, transitions and levelling"
-            },
-            {
-              "url": "https://jond-ie.github.io/repo/screenshots/crest/customize.png",
-              "accessibilityText": "Customize: layouts, skins and colours with a live preview"
+              "url": "https://jond-ie.github.io/repo/screenshots/crest/edit-colours.png",
+              "accessibilityText": "Editing a skin's colours: Accent, Background, Panel, Keys, Display Text and cover corners"
             },
             {
               "url": "https://jond-ie.github.io/repo/screenshots/crest/settings.png",
@@ -82,7 +62,7 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- **Every format through a decoder made for it:** FLAC, ALAC, WAV, AIFF, MP3, AAC, Opus, Vorbis, APE, WavPack, Musepack, TAK, TTA, WMA, DSD (DSF and DFF) and CUE sheets.\n- **Each song at its own sample rate.** When the next song has a different rate (say 44.1 kHz, then 96 kHz), Crest switches the output rate instead of converting the song, with a very short pause only where the rates differ. Albums at one rate stay gapless.\n- **It tells you when it can't.** If your output can't play a file's rate, Crest resamples and shows a RESAMPLED tag. In Bit-Perfect mode it shows BIT-PERFECT, or why the song isn't.\n- **Gapless, crossfade and Automix.** Automix blends songs on the beat; while two songs blend, both play at one rate.\n- **Loudness:** ReplayGain (track or album) and EBU R128.\n- **EQ for each output.** Your speaker, AirPods, DAC and car each keep their own EQ, and Crest switches when the output changes. You can import AutoEQ curves.\n- **Your Music app songs** (jailbreak and TrollStore builds) are read where they already are. The first scan opens each song once to read its format and loudness; on a big library that takes a few minutes, so keep Crest open until it finishes."
+          "markdown": "- **Formats:** Apple's decoders where they handle the file, FFmpeg for the rest. FLAC, ALAC, WAV, AIFF, MP3, AAC, Opus, Vorbis, APE, WavPack, Musepack, TAK, TTA, WMA, DSD (DSF and DFF) and CUE sheets.\n- **Each song at its own sample rate.** When the next song has a different rate (say 44.1 kHz, then 96 kHz), Crest switches the output rate instead of converting the song, with a very short pause only where the rates differ. Albums at one rate stay gapless.\n- **It tells you when it can't.** If your output can't play a file's rate, Crest resamples and shows a RESAMPLED tag. In Bit-Perfect mode it shows BIT-PERFECT, or why the song isn't.\n- **Gapless, crossfade and Automix.** Automix blends songs on the beat; while two songs blend, both play at one rate.\n- **Loudness:** ReplayGain (track or album) and EBU R128.\n- **EQ for each output.** Your speaker, AirPods, DAC and car each keep their own EQ, and Crest switches when the output changes. You can import AutoEQ curves.\n- **Your Music app songs** (jailbreak and TrollStore builds) are read where they already are. The first scan opens each song once to read its format and loudness; on a big library that takes a few minutes, so keep Crest open until it finishes."
         },
         {
           "class": "DepictionHeaderView",
@@ -114,7 +94,7 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- **iOS 15 to 27.** Rootless and RootHide jailbreaks.\n- 1.1.9 was checked on an iPhone XR (iOS 16.0.3, Rootless): the Books tab, chapters, Up Next, the new menus, paste in Get Info and Crest's built-in self-test. The RootHide build wasn't run on a phone this time. 1.1.8 was checked on an iPhone XR (iOS 16.0.3, Rootless): opening with the saved library when an album uses a CUE sheet, the crash report buttons and Crest's built-in self-test. 1.1.7 was checked on an iPhone XR (iOS 16.0.3, Rootless) and in an iOS 18.6.2 virtual iPhone (RootHide): Crossfade Inside Albums and saving covers, by Crest's built-in self-test. 1.1.6 was checked in an iOS 26.6.2 virtual iPhone (RootHide): going back from Centred album pages. 1.1.5 was checked in an iOS 26.6.2 virtual iPhone (RootHide): Search, album pages, the new settings and Song Info. 1.1.4 was tested on an iPhone XR (iOS 16.0.3, Rootless): every screen and Crest’s built-in self-test. It also installed, launched and passed the self-test in iOS 18.6.2, 26.6.2 and 27.0.1 virtual iPhones (RootHide). Not tested on iOS 15 or 17 yet. 1.1.0 also launched in an iOS 18.6.2 virtual iPhone; earlier versions were tested on an iPhone 7 (iOS 15.8.6), an iPhone 11 Pro Max (iOS 16.2), an iPhone SE 2nd gen (iOS 17.5.1) and an iPhone 11 Pro (iOS 18).\n- No jailbreak? The TrollStore and sideload versions are on [GitHub](https://github.com/Jond-ie/crest/releases). They add music with Wi-Fi Transfer only, for now.\n- If it ever sends your phone to Safe Mode, open Sileo (it still works there) and uninstall it. Then [tell me](https://github.com/Jond-ie/crest/issues)."
+          "markdown": "- **iOS 15 to 27.** Rootless and RootHide jailbreaks.\n- 1.1.9 was checked on an iPhone XR (iOS 16.0.3, Rootless): the Books tab, chapters, Up Next, the new menus, paste in Get Info and Crest's built-in self-test. The RootHide build wasn't run on a phone this time. 1.1.8 was checked on an iPhone XR (iOS 16.0.3, Rootless): opening with the saved library when an album uses a CUE sheet, the crash report buttons and Crest's built-in self-test. 1.1.7 was checked on an iPhone XR (iOS 16.0.3, Rootless) and in vphone (iOS 18.6.2, RootHide): Crossfade Inside Albums and saving covers, by Crest's built-in self-test. 1.1.6 was checked in vphone (iOS 26.6.2, RootHide): going back from Centred album pages. 1.1.5 was checked in vphone (iOS 26.6.2, RootHide): Search, album pages, the new settings and Song Info. 1.1.4 was tested on an iPhone XR (iOS 16.0.3, Rootless): every screen and Crest’s built-in self-test. It also installed, launched and passed the self-test in vphone (iOS 18.6.2, 26.6.2 and 27.0.1, RootHide). Not tested on iOS 15 or 17 yet. 1.1.0 also launched in vphone (iOS 18.6.2); earlier versions were tested on an iPhone 7 (iOS 15.8.6), an iPhone 11 Pro Max (iOS 16.2), an iPhone SE 2nd gen (iOS 17.5.1) and an iPhone 11 Pro (iOS 18).\n- No jailbreak? The TrollStore and sideload versions are on [GitHub](https://github.com/Jond-ie/crest/releases). They add music with Wi-Fi Transfer only, for now.\n- If it ever sends your phone to Safe Mode, open Sileo (it still works there) and uninstall it. Then [tell me](https://github.com/Jond-ie/crest/issues)."
         },
         {
           "class": "DepictionHeaderView",
@@ -122,7 +102,7 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- **Add music** with Library → Add from Files, with Wi-Fi Transfer from a computer on the same network, or by putting it in **On My iPhone → Crest Music** in the Files app.\n- **Apple Music subscription downloads** can't play: Apple locks them to the Music app. Songs synced from a computer, bought on iTunes or uploaded to iCloud Music Library work.\n- **CarPlay** is built in but hasn't been tried in a real car yet. If you try it, [tell me](https://github.com/Jond-ie/crest/issues) how it goes.\n- **A song won't play or sounds wrong?** [Open an issue](https://github.com/Jond-ie/crest/issues) with your build (.deb, .tipa or .ipa), iOS version and the file's format (Crest shows it under Get Info).\n- **TrollStore:** the TrollStore file is now its own app. Coming from `Crest_1.1.3.tipa`: install the new file and open it once; it copies in your library, playlists and settings. Check them, then delete the old Crest. Coming from `Crest_1.1.3-ts.tipa`, it updates in place.\n- **Skins from 1.1.3 and earlier** still open; their pictures and fonts are left out. The Classic (iPod) skin is gone."
+          "markdown": "- **Add music** with Library → Add from Files, with Wi-Fi Transfer from a computer on the same network, or by putting it in **On My iPhone → Crest Music** in the Files app.\n- **Apple Music subscription downloads** can't play: Apple locks them to the Music app. Songs synced from a computer, bought on iTunes or uploaded to iCloud Music Library work.\n- **CarPlay** is built in, but in a real car it shows a black screen so far. If you try it, go to Settings → CarPlay → Share CarPlay Log and attach it to an [issue](https://github.com/Jond-ie/crest/issues).\n- **A song won't play or sounds wrong?** [Open an issue](https://github.com/Jond-ie/crest/issues) with your build (.deb, .tipa or .ipa), iOS version and the file's format (Crest shows it under Get Info).\n- **TrollStore:** the TrollStore file is now its own app. Coming from `Crest_1.1.3.tipa`: install the new file and open it once; it copies in your library, playlists and settings. Check them, then delete the old Crest. Coming from `Crest_1.1.3-ts.tipa`, it updates in place.\n- **Skins from 1.1.3 and earlier** still open; their pictures and fonts are left out. The Classic (iPod) skin is gone."
         },
         {
           "class": "DepictionHeaderView",

@@ -12,35 +12,41 @@
 <meta property="og:image" content="https://jond-ie.github.io/repo/assets/triggr.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@Jond_ie">
-<meta name="theme-color" content="#f2f2f4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#070708" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0c0d" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../CydiaIcon.png">
 <link rel="apple-touch-icon" href="../assets/triggr.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
-<link rel="stylesheet" href="../assets/pwn.css">
-<link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="../assets/iphone.css">
+<link rel="preload" href="../assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/memo.css?v=20261208">
 <link rel="stylesheet" href="../assets/xr.css">
+<link rel="stylesheet" href="../assets/iphone.css">
 </head>
 <body>
-<nav class="pill" aria-label="Jond_ie"><a class="pill-home" href="../"><img src="../assets/mark.svg" alt="" width="26" height="26"><span class="wordmark">Jond_ie</span></a><a class="pill-x" href="https://x.com/Jond_ie" aria-label="Jond_ie on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a class="pill-get" href="sileo://source/https://jond-ie.github.io/repo/">Add</a></nav>
-<main class="page">
-
-  <header class="island hero">
-  <div class="isl-bar"><h1 class="isl-mark"><img src="../assets/triggr.png" alt="" width="44" height="44"><span class="wordmark">Triggr</span></h1><span class="cam" aria-hidden="true"></span></div>
-  <div class="isl-body">
-    <p class="isl-lead">Make any button, gesture or event do anything you want.</p>
-    <p class="isl-sub">Like Activator, rebuilt for today's iOS. Nothing changes until you assign something.</p>
-    <div class="isl-actions"><a class="get" href="sileo://source/https://jond-ie.github.io/repo/">Add to Sileo</a>
-      <a class="alt" href="zbra://sources/add/https://jond-ie.github.io/repo/">Add to Zebra</a></div>
-    <p class="isl-note">Then search <b>Triggr</b> and install. Rootless and RootHide both get it from this repo.</p>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/mark.svg" alt="" width="24" height="24">Jond_ie</a>
+    <nav aria-label="Site"><a href="../#contents" class="opt">Tweaks</a><a href="../support/">Support</a><a href="https://github.com/Jond-ie" class="opt">GitHub</a><a href="https://x.com/Jond_ie">X</a></nav>
+    <a class="btn sm add" href="sileo://source/https://jond-ie.github.io/repo/">Add repo</a>
   </div>
 </header>
+<main class="wrap" id="main">
+<div class="doc has-toc">
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#how-it-works">How it works<span>1</span></a></li><li><a href="#ideas-to-start-with">Ideas to start with<span>2</span></a></li><li><a href="#screenshots">Screenshots<span>3</span></a></li><li><a href="#light-by-design">Cost and safety<span>4</span></a></li><li><a href="#questions">Questions<span>5</span></a></li><li><a href="#more-details">More details<span>6</span></a></li></ol></nav>
+<div class="doc-main">
+
+  <header class="title">
+    <h1 class="app"><img src="../assets/triggr.png" alt="" width="44" height="44">Triggr</h1>
+    <p class="lead">Make any button, gesture or event do anything you want.</p>
+    <p class="sub">An Activator replacement for iOS 15 to 27. A trigger you haven't assigned doesn't run at all: no sensor, timer or gesture is set up for it.</p>
+    <div class="actions"><a class="btn" href="sileo://source/https://jond-ie.github.io/repo/">Add to Sileo</a>
+      <a class="btn alt" href="zbra://sources/add/https://jond-ie.github.io/repo/">Add to Zebra</a></div>
+    <p class="note">Then search <b>Triggr</b> and install.</p>
+    <div class="memo" role="group" aria-label="About Triggr"><dl><div><dt>Package</dt><dd><code>com.johndie.triggr</code></dd></div><div><dt>iOS</dt><dd>15 to 27</dd></div></dl><dl><div><dt>Jailbreak</dt><dd>Rootless, RootHide</dd></div><div><dt>Details</dt><dd><a href="../depictions/com.johndie.triggr.html">Version and changelog</a></dd></div><div><dt>Source</dt><dd><a href="https://github.com/Jond-ie/triggr">github.com/Jond-ie/triggr</a></dd></div></dl></div>
+  </header>
 
   <section>
-    <h2 class="big">How it works</h2>
+    <h2 class="big" id="how-it-works">How it works</h2>
     <p class="sub">Three taps in Settings → Triggr, or the Triggr app.</p>
     <div class="how">
       <div class="step"><b>1</b>Pick a trigger<p>A button press, a swipe, a gesture, or something that happens, like your AirPods connecting.</p><span class="xr"><span class="xr-body"><span class="xr-screen"><img src="../screenshots/triggr/9-triggers.png" alt="The list of triggers" width="828" height="1792" loading="lazy"></span></span></span></div>
@@ -50,7 +56,7 @@
   </section>
 
   <section>
-    <h2 class="big">Ideas to start with</h2>
+    <h2 class="big" id="ideas-to-start-with">Ideas to start with</h2>
     <div class="ideas">
       <div class="idea"><span class="when">Double-tap the status bar</span><span class="arrow">→</span>flashlight on / off</div>
       <div class="idea"><span class="when">Hold volume down</span><span class="arrow">→</span>play / pause music</div>
@@ -68,7 +74,7 @@
   </section>
 
   <section>
-    <h2 class="big">Screenshots</h2>
+    <h2 class="big" id="screenshots">Screenshots</h2>
     <div class="shots">
       <figure><span class="xr"><span class="xr-body"><span class="xr-screen"><img src="../screenshots/triggr/12-ifelse.png" alt="" width="828" height="1792" loading="lazy"></span></span></span><figcaption>If / Otherwise steps</figcaption></figure>
       <figure><span class="xr"><span class="xr-body"><span class="xr-screen"><img src="../screenshots/triggr/14-onlyif.png" alt="" width="828" height="1792" loading="lazy"></span></span></span><figcaption>Only If conditions</figcaption></figure>
@@ -83,26 +89,26 @@
   </section>
 
   <section>
-    <h2 class="big">Light by design</h2>
+    <h2 class="big" id="light-by-design">Cost and safety</h2>
     <div class="points">
-      <div class="point"><h3>Zero cost until you use it</h3><p>Every sensor, timer and gesture only exists while something is assigned to it. Nothing polls in the background.</p></div>
-      <div class="point"><h3>Your buttons stay yours</h3><p>Unassigned buttons work exactly like before. Waking the phone always works, and Emergency SOS is never touched.</p></div>
+      <div class="point"><h3>Off until assigned</h3><p>Every sensor, timer and gesture only exists while something is assigned to it. Nothing polls in the background.</p></div>
+      <div class="point"><h3>Stock behaviour stays</h3><p>Unassigned buttons work exactly like before. Waking the phone always works, and Emergency SOS is never touched.</p></div>
       <div class="point"><h3>Private</h3><p>Nothing listens on the network. Notification triggers only see which app posted, never what it says.</p></div>
     </div>
   </section>
 
   <section>
-    <h2 class="big">Questions</h2>
+    <h2 class="big" id="questions">Questions</h2>
     <details><summary>Will it change how my buttons work?</summary><p>Only the ones you assign. An assigned press runs your action instead of the normal one, like Activator. Want both? Add the normal action (Go Home, Volume Up…) to the list, or turn off Options → Replace Button Actions so iOS keeps every press too.</p></details>
     <details><summary>Does it drain battery?</summary><p>No. Triggr does nothing for triggers you haven't assigned, and the proximity sensor only runs while it's assigned and the screen is on.</p></details>
     <details><summary>Can I still call Emergency SOS?</summary><p>Yes. Four or more lock button presses are never touched, and holding lock + volume still shows the power-off slider and SOS.</p></details>
     <details><summary>Something went wrong and I'm in safe mode.</summary><p>Uninstall Triggr in your package manager, respring, and <a href="https://github.com/Jond-ie/triggr/issues">open an issue</a> with your iPhone model, iOS version and Triggr version.</p></details>
     <details><summary>Is it open source?</summary><p>Triggr 1.x is open source (GPL-3.0) on <a href="https://github.com/Jond-ie/triggr">GitHub</a>. 2.0 and later are closed source. libtriggr, the part other tweaks use, is open source (MIT).</p></details>
-    <details><summary>Does it work with RootHide?</summary><p>Yes. RootHide gets its own build from the same repo; Sileo shows the right one. It's been checked on RootHide in a virtual iPhone, not on a real RootHide phone yet, so feedback is welcome.</p></details>
+    <details><summary>Does it work with RootHide?</summary><p>Yes. RootHide gets its own build from the same repo; Sileo shows the right one. I've checked it on RootHide in vphone, not on a real RootHide phone yet. If you run it on one, tell me how it goes.</p></details>
   </section>
 
   <section>
-    <h2 class="big">More details</h2>
+    <h2 class="big" id="more-details">More details</h2>
     <p class="sub">Every feature, the iPhones it was tested on, and notes for developers.</p>
     <div class="fold-list">
 <details><summary>Everything it can do</summary><div class="fold-body">
@@ -143,7 +149,7 @@
         <ul><li>EQE presets (EQELinker)</li><li class="new">BegoneCIA on / off</li><li class="new">Snapper 3</li><li class="new">Snapper 2 and other tweaks' old Activator actions</li><li class="new">CopyLog</li><li class="new">any tweak using libtriggr</li></ul></div>
     </div>
 
-    <h2 style="margin-top:1.5rem">…and make it smart</h2>
+    <h2 style="margin-top:1.5rem">Logic</h2>
     <div class="groups">
       <div class="group"><h3>Several steps</h3><p>One trigger runs a list of actions in order, with pauses between them.</p>
         <ul><li>Sequences</li><li>Pauses</li><li class="new">If / Otherwise steps</li><li>Pop-up menus</li></ul></div>
@@ -156,7 +162,7 @@
     </div>
   </div></details>
 <details><summary>Tested on</summary><div class="fold-body">
-    <p class="sub">Made for every iPhone on iOS 15 to 27, Rootless or RootHide. Checked by hand on these, and in virtual iPhones on iOS 18, 26 and 27:</p>
+    <p class="sub">Supports iOS 15 to 27, Rootless and RootHide. Tested on these phones, and in vphone on iOS 18, 26 and 27:</p>
     <div class="wide"><table class="tested">
       <tr><th>iPhone</th><th>Buttons</th><th>iOS</th></tr>
       <tr><td>iPhone 7</td><td>Home / Touch ID</td><td>15.8.6</td></tr>
@@ -178,25 +184,24 @@
 
   <div class="request">
     <h2>Missing a trigger or action?</h2>
-    <p>Ask for it. Lots of 2.0 came from requests.</p>
+    <p>Open an issue.</p>
     <a class="button" href="https://github.com/Jond-ie/triggr/issues">Request or report</a>
   </div>
 
   
+</div>
+</div>
 </main>
 <footer class="foot">
-  <div class="foot-top">
-    <a class="isl-mark" href="../" style="color:inherit;text-decoration:none"><img src="../assets/mark.svg" alt="" width="32" height="32"><span class="wordmark">Jond_ie</span></a>
-    <p>Want a tweak, or a port of an old favourite? <a href="https://github.com/Jond-ie/repo/issues/new">Request it</a>.</p>
+  <div class="wrap">
+    <div><a class="foot-mark" href="../"><img src="../assets/mark.svg" alt="" width="22" height="22">Jond_ie</a><p>Something wrong, or an idea? <a href="https://github.com/Jond-ie/repo/issues">Tell me on GitHub</a>.</p></div>
+    <nav aria-label="Repo"><h4>Repo</h4><a href="../">All tweaks</a><a href="sileo://source/https://jond-ie.github.io/repo/">Add to Sileo</a><a href="zbra://sources/add/https://jond-ie.github.io/repo/">Add to Zebra</a></nav>
+    <nav aria-label="Help"><h4>Help</h4><a href="https://github.com/Jond-ie/repo/issues">Report a bug</a><a href="../support/">Support and donations</a></nav>
+    <nav aria-label="Elsewhere"><h4>Elsewhere</h4><a href="https://x.com/Jond_ie">X</a><a href="https://github.com/Jond-ie">GitHub</a></nav>
+    <p class="fine"><span>Ports credit their original authors on their pages.</span><span>© 2026 Jond_ie</span></p>
   </div>
-  <div class="foot-cols">
-    <div><h3>Repo</h3><a href="../">All tweaks</a><a href="sileo://source/https://jond-ie.github.io/repo/">Add to Sileo</a><a href="zbra://sources/add/https://jond-ie.github.io/repo/">Add to Zebra</a></div>
-    <div><h3>Help</h3><a href="https://github.com/Jond-ie/repo/issues">Report a bug</a><a href="../support/">Support and donations</a></div>
-    <div><h3>Jond_ie</h3><a href="https://x.com/Jond_ie">X</a><a href="https://github.com/Jond-ie">GitHub</a></div>
-  </div>
-  <p class="foot-note">Triggr by Jond_ie. Inspired by Activator by Ryan Petrich.</p>
-  <p class="foot-note">© 2026 Jond_ie</p>
 </footer>
+<script src="../assets/doc.js?v=20261208"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6cb9329a0cd5467d8aedefc9fae31345"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

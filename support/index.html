@@ -10,35 +10,34 @@
 <meta property="og:title" content="Support · Jond_ie">
 <meta property="og:description" content="How to report a bug, ask a question, or donate.">
 <meta property="og:image" content="https://jond-ie.github.io/repo/CydiaIcon.png">
-<meta name="theme-color" content="#f2f2f4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#070708" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0c0d" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../CydiaIcon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
-<link rel="stylesheet" href="../assets/pwn.css">
-<link rel="stylesheet" href="../assets/site.css">
-<style>
-  .addr { display: block; }
-  .addr code { display: inline-block; margin: .3rem 0 .5rem; font-size: .8rem; }
-  .net { font-size: .78rem; font-weight: 600; color: var(--faint); margin-left: .3rem; }
-  .stack { display: grid; gap: .8rem; }
-  section > p, .card p { max-width: 70ch; }
-</style>
+<link rel="preload" href="../assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/memo.css?v=20261208">
+<link rel="stylesheet" href="../assets/xr.css">
+<link rel="stylesheet" href="../assets/iphone.css">
 </head>
 <body>
-<nav class="pill" aria-label="Jond_ie"><a class="pill-home" href="../"><img src="../assets/mark.svg" alt="" width="26" height="26"><span class="wordmark">Jond_ie</span></a><a class="pill-x" href="https://x.com/Jond_ie" aria-label="Jond_ie on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a class="pill-get" href="sileo://source/https://jond-ie.github.io/repo/">Add</a></nav>
-<main class="page">
-  <header class="island hero">
-  <div class="isl-bar"><h1 class="isl-mark"><img src="../assets/mark.svg" alt="" width="44" height="44"><span class="wordmark">Support</span></h1><span class="cam" aria-hidden="true"></span></div>
-  <div class="isl-body">
-    <p class="isl-lead">Bugs, questions and donations.</p>
-    <p class="isl-sub">Every tweak here is free. Bug reports help the most; donations help me keep working on them.</p>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/mark.svg" alt="" width="24" height="24">Jond_ie</a>
+    <nav aria-label="Site"><a href="../#contents" class="opt">Tweaks</a><a href="../support/" aria-current="page">Support</a><a href="https://github.com/Jond-ie" class="opt">GitHub</a><a href="https://x.com/Jond_ie">X</a></nav>
+    <a class="btn sm add" href="sileo://source/https://jond-ie.github.io/repo/">Add repo</a>
   </div>
 </header>
+<main class="wrap" id="main">
+<div class="doc">
+<div class="doc-main">
+  <header class="title">
+    <h1 class="app"><img src="../assets/mark.svg" alt="" width="44" height="44">Support</h1>
+    <p class="lead">Bugs, questions and donations.</p>
+    <p class="sub">Every tweak here is free. A good bug report helps me more than anything; donations let me keep working on them.</p>
+  </header>
 
   <section>
-    <h2 class="big">Report a bug or crash</h2>
+    <h2 class="big" id="report-a-bug-or-crash">Report a bug or crash</h2>
     <div class="stack">
       <div class="card"><div>
         <h3>Open an issue</h3>
@@ -52,7 +51,7 @@
   </section>
 
   <section>
-    <h2 class="big">Donate</h2>
+    <h2 class="big" id="donate">Donate</h2>
     <p>Crypto only for now. Check the network before you send: coins sent on the wrong network can't be recovered.</p>
     <div class="stack">
     <div class="card addr">
@@ -90,21 +89,20 @@
     </div>
   </section>
   <section>
-    <h2 class="big">Privacy</h2>
+    <h2 class="big" id="privacy">Privacy</h2>
     <p>This site counts visits with Cloudflare Web Analytics. It uses no cookies and doesn't track individual visitors.</p>
   </section>
+</div>
+</div>
 </main>
 <footer class="foot">
-  <div class="foot-top">
-    <a class="isl-mark" href="../" style="color:inherit;text-decoration:none"><img src="../assets/mark.svg" alt="" width="32" height="32"><span class="wordmark">Jond_ie</span></a>
-    <p>Want a tweak, or a port of an old favourite? <a href="https://github.com/Jond-ie/repo/issues/new">Request it</a>.</p>
+  <div class="wrap">
+    <div><a class="foot-mark" href="../"><img src="../assets/mark.svg" alt="" width="22" height="22">Jond_ie</a><p>Something wrong, or an idea? <a href="https://github.com/Jond-ie/repo/issues">Tell me on GitHub</a>.</p></div>
+    <nav aria-label="Repo"><h4>Repo</h4><a href="../">All tweaks</a><a href="sileo://source/https://jond-ie.github.io/repo/">Add to Sileo</a><a href="zbra://sources/add/https://jond-ie.github.io/repo/">Add to Zebra</a></nav>
+    <nav aria-label="Help"><h4>Help</h4><a href="https://github.com/Jond-ie/repo/issues">Report a bug</a><a href="../support/">Support and donations</a></nav>
+    <nav aria-label="Elsewhere"><h4>Elsewhere</h4><a href="https://x.com/Jond_ie">X</a><a href="https://github.com/Jond-ie">GitHub</a></nav>
+    <p class="fine"><span>Ports credit their original authors on their pages.</span><span>© 2026 Jond_ie</span></p>
   </div>
-  <div class="foot-cols">
-    <div><h3>Repo</h3><a href="../">All tweaks</a><a href="sileo://source/https://jond-ie.github.io/repo/">Add to Sileo</a><a href="zbra://sources/add/https://jond-ie.github.io/repo/">Add to Zebra</a></div>
-    <div><h3>Help</h3><a href="https://github.com/Jond-ie/repo/issues">Report a bug</a><a href="../support/">Support and donations</a></div>
-    <div><h3>Jond_ie</h3><a href="https://x.com/Jond_ie">X</a><a href="https://github.com/Jond-ie">GitHub</a></div>
-  </div>
-  <p class="foot-note">© 2026 Jond_ie</p>
 </footer>
 <script>
 document.querySelectorAll('.copy').forEach(function (b) {
@@ -115,6 +113,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
   });
 });
 </script>
+<script src="../assets/doc.js?v=20261208"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6cb9329a0cd5467d8aedefc9fae31345"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
