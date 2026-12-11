@@ -24,7 +24,7 @@ https://jond-ie.github.io/repo/
 ## Start with these
 
 - **[Triggr](https://jond-ie.github.io/repo/triggr/)**: make any button, gesture or event do anything. Activator, rebuilt for iOS 15–27.
-- **[Crest](https://jond-ie.github.io/repo/crest/)**: a music player for your own songs that plays them exactly as good as the files are.
+- **[Crest](https://jond-ie.github.io/repo/crest/)**: an offline player for your own files. FLAC, ALAC, DSD and Opus play at each file's own sample rate, with a Bit-Perfect mode.
 - **[Catapult](https://jond-ie.github.io/repo/catapult/)**: make your iPhone's Home Screen work like Android's.
 
 There are plenty more: Lock Screen, Face ID, look and feel, privacy, music, tools and fixes. **[Browse them on the site](https://jond-ie.github.io/repo/)**: each one is tagged with the iOS versions it works on.
