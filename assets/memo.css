@@ -202,6 +202,14 @@ h1, h2, h3 { text-wrap: balance; }
 .doc-main :not(pre) > code { font-size: .86em; background: var(--tint); box-shadow: inset 0 0 0 1px var(--line); border-radius: 4px; padding: .08rem .32rem; overflow-wrap: anywhere; }
 .intro { margin-top: 2rem; font-size: 1.08rem; }
 
+/* code and log blocks inside a write-up: full column width on a wide screen (log lines run
+   longer than 68ch of prose and don't need the same measure), scroll sideways on a phone
+   instead of shrinking to unreadable. */
+.doc-main pre { margin: 0 0 1.1rem; padding: 1.05rem 1.25rem; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  background: var(--tint); box-shadow: inset 0 0 0 1px var(--line); border-radius: 8px; }
+.doc-main pre code { background: none; box-shadow: none; padding: 0; font: .92rem/1.65 var(--mono); letter-spacing: .1px; color: var(--ink); white-space: pre; }
+.doc-main .lead-in { margin: -.3rem 0 .9rem; font-size: .85rem; color: var(--faint); }
+
 /* how it works: steps side by side, each with its screen */
 .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 2rem 1.8rem; }
 .step { display: flex; flex-direction: column; padding-top: .8rem; border-top: 1px solid var(--line); font: 700 1.08rem/1.3 var(--head); letter-spacing: -.01em; }
@@ -248,6 +256,10 @@ table.tested { width: 100%; border-collapse: collapse; font-size: .93rem; font-v
 .facts div { padding: .65rem 0; border-bottom: 1px solid var(--line); }
 .facts dt { font: .74rem/1.3 var(--mono); color: var(--faint); margin: 0; }
 .facts dd { margin: .2rem 0 0; font-weight: 600; }
+/* a write-up's facts are the kind of data this stylesheet otherwise sets in Fragment Mono
+   (addresses, builds, commands) — give the values the same treatment, scoped so depictions'
+   plain facts (Version, Price) are untouched. */
+.facts.mono dd { font: 650 .95rem/1.4 var(--mono); letter-spacing: .1px; }
 
 /* questions and folds */
 details { border-bottom: 1px solid var(--line); }
@@ -280,6 +292,26 @@ details.log summary span { font: .78rem/1.8 var(--mono); color: var(--faint); ma
 .title .actions { margin-top: 1.8rem; }
 .title .note, .title .addr { margin-top: .9rem; }
 h2.big + :not(.sub) { margin-top: 1.8rem; }
+
+/* ---------- long-form research write-ups (.writeup) ---------- */
+/* Sections numbered to match the On-this-page list; scoped so depictions and tweak pages keep plain headings. */
+.writeup .doc-main { counter-reset: sec; }
+.writeup .doc-main > section[id] { counter-increment: sec; }
+.writeup .doc-main > section[id] > h2.big { display: flex; flex-direction: column; gap: .5rem; }
+.writeup .doc-main > section[id] > h2.big::before { content: counter(sec, decimal-leading-zero);
+  font: 400 .78rem/1 var(--mono); color: var(--faint); letter-spacing: .08em; }
+/* a long article wants a little more size and air than a tweak page; title block untouched */
+.writeup .doc-main > section p { font-size: 1.09rem; line-height: 1.64; }
+.writeup .doc-main > section ul, .writeup .doc-main > section ol:not([class]) { font-size: 1.04rem; }
+.writeup .doc-main h3 { margin-top: 2.1rem; }
+/* two-line write-up title: more leading, the mark aligned to the first line instead of floating mid-height */
+.writeup .title .app { align-items: flex-start; gap: 1.05rem; line-height: 1.05; }
+.writeup .title .app img { margin-top: .08em; }
+/* demo clip: a phone-shaped, muted, looping video near the top of the article */
+.writeup .demo { margin: 2.2rem 0 .5rem; display: flex; flex-direction: column; align-items: center; }
+.writeup .demo-vid { width: min(100%, 300px); height: auto; aspect-ratio: 540 / 960; border-radius: 20px;
+  background: #08080a; box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; display: block; }
+.writeup .demo figcaption { margin: .9rem auto 0; max-width: 36ch; font: .78rem/1.45 var(--mono); color: var(--muted); text-align: center; }
 .doc-main .shots { margin: 0; padding-left: 0; padding-right: 0; scroll-padding-inline: 0; }
 .doc-main .dep-shots { margin: 1.4rem 0; padding-left: 0; padding-right: 0; scroll-padding-inline: 0; }
 @media (max-width: 1099px) { .toc { display: none; } }
@@ -327,8 +359,10 @@ h2.big + :not(.sub) { margin-top: 1.8rem; }
 .rel a { font: 650 1rem/1.3 var(--head); color: var(--ink); text-decoration: none; }
 .rel a:hover { text-decoration: underline; }
 .rel span { color: var(--muted); font-size: .93rem; }
+/* writeup rows have no version column: time, title, note */
+.rel.notes li { grid-template-columns: 7.5rem 17rem minmax(0, 1fr); }
 @media (max-width: 760px) {
-  .rel li { grid-template-columns: auto 1fr; }
+  .rel li, .rel.notes li { grid-template-columns: auto 1fr; }
   .rel time { grid-column: 1 / -1; }
   .rel span { grid-column: 1 / -1; }
 }
