@@ -43,19 +43,28 @@
   <header class="title">
     <h1 class="app"><img src="../../assets/mark.svg" alt="" width="44" height="44">An untether for Dopamine</h1>
     <p class="lead">A zero-input, before-first-unlock boot chain on A13 / iOS 16.2.</p>
-    <p class="sub">Personal research writeup. I did not write the exploits this uses, and I want that clear before anything else.</p>
-    <p class="note">I'm Jond_ie (<a href="https://x.com/Jond_ie">@Jond_ie</a> on X, <a href="https://github.com/Jond-ie">Jond-ie</a> on GitHub). I build iOS jailbreak tweaks, mostly rootless/RootHide, and this is the first thing I've written up that's about the boot chain itself rather than a tweak.</p>
+    <p class="sub">Personal research write-up. I did not write the exploits this uses, and I want that clear before anything else.</p>
+    <p class="note">I'm Jond_ie (<a href="https://x.com/Jond_ie">@Jond_ie</a> on X, <a href="https://github.com/Jond-ie">Jond-ie</a> on GitHub). I build iOS jailbreak tweaks, mostly rootless/RootHide, and this is the first thing I've written up about the boot chain itself rather than a tweak.</p>
   </header>
 
   <section>
+    <p>The main pieces belong to other people:</p>
     <ul>
-      <li><strong>Trigon64e</strong>, the deterministic kernel exploit and the kernel read/write it hands me, is by Alfie CG (<code>@alfiecg24</code>).</li>
-      <li>The before-first-unlock trigger is Ingan121's <strong>FSUntether</strong>.</li>
+      <li><strong>Trigon64e</strong>, the deterministic kernel exploit and the kernel read/write it exposes, is by Alfie CG (<a href="https://x.com/alfiecg_dev">@alfiecg_dev</a> on X, <a href="https://github.com/alfiecg24">alfiecg24</a> on GitHub).</li>
+      <li>The before-first-unlock foothold and original trigger are Ingan121's <strong>FSUntether</strong>, a proof of concept for persistent, early-boot code execution rather than a complete jailbreak.</li>
       <li>The post-exploit runtime is opa334's <strong>Dopamine</strong>, with libjailbreak and BaseBin.</li>
-      <li>The unsandbox primitives in the FSU tree are already-public, already-patched work: Linus Henze's CoreTrust exploit, Ian Beer's MacDirtyCow bug with zhuowei's iOS implementation, and sbsutils work by comex.</li>
+      <li>The wider FSUntether tree builds on already-public, already-patched work: Linus Henze's CoreTrust exploit, Ian Beer's MacDirtyCow bug with zhuowei's implementation, and sbsutils by comex. My path uses FSUntether's early-boot foothold rather than those sandbox-escape stages.</li>
     </ul>
-    <p>What I built is the orchestration that makes those pieces run as one automatic chain on one device: the Trigon-to-libjailbreak handoff, the before-first-unlock data-protection work, the persistent userland cache, and the reboot handling.</p>
-    <p>This runs on one model and one build. It is not a public release and not a universal jailbreak. FSU needs a decrypted Apple TestFlight base and a re-signed extension, and the offsets are compiled for this exact device.</p>
+    <p>I also want to be precise about what &ldquo;my work&rdquo; means. I did not connect three finished projects and call it a day. None of them shipped with the chain this required:</p>
+    <ul>
+      <li><strong>FSUntether</strong> needed a fork with the background-launch entitlement and a constructor-driven, URL-only trigger.</li>
+      <li><strong>Trigon</strong> had to preserve its live kernel read/write on success, namespace its exports, and hand ownership to libjailbreak instead of cleaning itself up.</li>
+      <li><strong>Dopamine and libjailbreak</strong> needed an adoption ABI carrying the KASLR slide, a persistent cache outside the BaseBin directory that gets deleted every boot, BFU file-protection handling, and a headless finalize path.</li>
+    </ul>
+    <p>Around those changes I wrote the boot-state machine and the reliability work that makes every handoff survive an untouched lock screen. The exploit is not mine. The chain built around it is.</p>
+    <p>The codename comes from where this sits. iOS jailbreaks fall into two eras. Before the Signed System Volume, on iOS 14 and earlier, the system partition could be remounted and edited directly. From iOS 15 on, the system volume is sealed, so jailbreaks are rootless and bind-mount over it instead of changing it. This project lives entirely in that second era. PSSV is short for post-SSV.</p>
+    <p>This runs on one model and one build. It is not a public release and not a universal jailbreak. The trigger is a modified FSUntether fork, so it still needs a decrypted Apple TestFlight base and a re-signed extension, and the offsets are compiled for this exact device.</p>
+    <p>It is also specific to iOS 16. FSUntether&rsquo;s before-first-unlock foothold was closed in iOS 17.0 DB3, and Trigon reaches up to 16.5.1, so a zero-input, before-first-unlock chain like this is bounded to iOS 15 and 16.</p>
   </section>
 
   <section id="what-working-means">
@@ -68,8 +77,9 @@
     </figure>
     <p>On my test device, a cold boot reaches the lock screen, runs the entire bootstrap while still before first unlock (BFU), requests a userspace reboot, and comes back with working <code>mobile</code> SSH over <code>iproxy</code>.</p>
     <p>No unlock. No button press. No tapping an app.</p>
-    <p>Dopamine on its own is semi-untethered: it boots un-jailbroken, and someone has to open the app to run the exploit again. I removed that per-boot action. The kernel exploit still runs on every cold boot, which is true of an untether as well &mdash; the persistent trigger re-runs the exploit automatically. The manual step was the &ldquo;semi&rdquo; part, and it is no longer there.</p>
+    <p>Dopamine on its own is semi-untethered: it boots un-jailbroken, and someone has to open the app to run the exploit again. I removed that per-boot action. The kernel exploit still runs on every cold boot, which is true of an untether as well. The persistent trigger re-runs the exploit automatically. The manual step was the &ldquo;semi&rdquo; part, and it is no longer there.</p>
     <p>So I call this an untether for Dopamine on this device, with one deliberate qualification: it is not unconditional. If power is lost after the state machine writes <code>pending</code> but before completion is committed, the next boot refuses to loop. It records <code>previous_boot_incomplete</code>, returns to <code>idle</code>, and waits for a manual launch. A recovery policy that admits it was interrupted is more useful than a daemon that tries forever.</p>
+    <p>If a boot ever did get stuck, this chip is not a dead end. usbliter8 is an unpatchable SecureROM exploit covering A12 and A13, so an A13 like this one can be recovered from DFU without a wiping restore. That is part of why running the exploit automatically at boot is a reasonable thing to try here rather than a one-way bet.</p>
     <p>The stock boot chain is unchanged. There is no custom bootloader and no persistent kernel modification. At each power-on:</p>
     <ol>
       <li>iOS boots normally.</li>
@@ -116,6 +126,7 @@
         <tr><td>Orchestration</td><td>PSSV / DOJailbreaker</td><td>Carry the slide and callbacks across the boundary, survive BFU, report accurate state, and complete the userspace reboot</td></tr>
       </tbody>
     </table></div>
+    <p>PSSV, the orchestration layer, is where the post-SSV constraints land. Nothing here touches the sealed system volume, so the userland jailbreak is a bind-mounted fake lib. That is why so much of the work further down is about that cache rather than patching files on disk.</p>
     <p>The chain looks like this:</p>
     <pre><code>iOS cold boot
    |
@@ -160,6 +171,7 @@ userspace reboot -&gt; jailbroken SSH and mounted userland</code></pre>
 
   <section id="the-handoff">
     <h2 class="big">The exploit has to stop cleaning up on success</h2>
+    <p>The Trigon changes below live in my working fork of its tree, a directory I named <code>trygone/</code>. It is a deliberate name, not a typo, and it is where the build and symbol checks later in this write-up point.</p>
     <p>Trigon, like most exploits, is written to leave politely. On failure it should release AGX mappings, close its socket primitive, wipe its global primitive table, and return to an ordinary process. That behavior is correct for a standalone exploit and fatal for a bootstrap: the next stage needs those exact resources.</p>
     <p>The first change was therefore an ownership rule. Failure paths still perform the original cleanup. On success, <code>trigon()</code> no longer calls:</p>
     <ul>
@@ -185,7 +197,7 @@ userspace reboot -&gt; jailbroken SSH and mounted userland</code></pre>
     <p>XNU is built at fixed unslid virtual addresses, then relocated by a random slide at boot (KASLR). A kernel symbol therefore has two forms: the address stored in the kernel image and the runtime address obtained by adding the slide. Libjailbreak stores symbols in unslid form and adds <code>gSystemInfo.kernelConstant.slide</code> whenever it needs the runtime address.</p>
     <p>Dopamine&rsquo;s normal exploitation path fills that field before libjailbreak starts using symbols. The Trigon handoff deliberately skips <code>doExploitation()</code>, so the slide stayed zero. Nothing about the Trigon callbacks was wrong; libjailbreak was simply doing arithmetic against the wrong address space.</p>
     <p><code>ksymbol(allproc)</code> remained <code>0xfffffff00a3b6648</code> instead of the slid address on this boot. The proc walk followed that pointer into whatever happened to live there. The log recorded garbage values such as <code>0x2</code> and <code>0x283549600</code>, then eventually sent an address around <code>0x1700ce3b8</code> into <code>trigon_rw_kreadbuf</code>. Trigon&rsquo;s <code>copy_validate</code> boundary rejected it because it was nowhere near the arm64e kernel virtual range, and the handoff aborted before stable libjailbreak primitives existed. The visible failure was an invalid-pointer panic/exit.</p>
-    <p>That check is what made the bug diagnosable. Without it, the same wrong addresses would have become arbitrary reads and writes into unrelated kernel memory &mdash; silent corruption followed by a panicked device several stages later.</p>
+    <p>That check is what made the bug diagnosable. Without it, the same wrong addresses would have become arbitrary reads and writes into unrelated kernel memory: silent corruption followed by a panicked device several stages later.</p>
     <p>The fixed order is deliberately rigid:</p>
     <ol>
       <li>Acquire the four Trigon callbacks and copy the kernel slide into libjailbreak.</li>
@@ -201,8 +213,8 @@ userspace reboot -&gt; jailbroken SSH and mounted userland</code></pre>
 
   <section id="the-trigger">
     <h2 class="big">The trigger has to stay invisible</h2>
-    <p><code>FSUntether-Seamless</code> is an experimental copy; the original <code>FSU/</code> tree is untouched.</p>
-    <p>The interesting property of FSU is not a kernel bug. It is persistence: a modified <code>TestFlightServiceExtension</code> is started by the system during early boot, before the user has unlocked the phone. That gives code execution at exactly the moment a boot-time trigger needs it.</p>
+    <p><code>FSUntether-Seamless</code> is an experimental copy. The original <code>FSU/</code> tree is untouched.</p>
+    <p>The interesting property of FSU is not a kernel bug, and FSU is not a jailbreak by itself. It is a proof of concept for persistent early-boot code execution: a modified <code>TestFlightServiceExtension</code> is started by the system before the user has unlocked the phone. That gives us a running process at exactly the moment a boot-time trigger needs one.</p>
     <p>The seamless fork adds <code>com.apple.springboard.launchapplications</code> alongside the original sensitive-URL entitlement and asks SpringBoard for a suspended/background launch:</p>
     <pre><code>SBSLaunchApplicationWithIdentifierAndURLAndLaunchOptions(
     @"com.opa334.Dopamine",
@@ -229,12 +241,12 @@ userspace reboot -&gt; jailbroken SSH and mounted userland</code></pre>
   <section id="before-first-unlock">
     <h2 class="big">Before first unlock is a different computer</h2>
     <p>The hardest part of the project was not PPL. It was Data Protection.</p>
-    <p>Before the first passcode entry, the kernel does not have the complete keybag. Files assigned to classes such as &ldquo;protected until first user authentication&rdquo; cannot be read yet. An operation on one of those files does not necessarily return <code>EACCES</code>; it can block while the kernel waits for a key that will not exist until someone unlocks the phone. In a normal foreground app, a user sees a spinner and unlocks. In a headless boot service, that wait is indistinguishable from a hang.</p>
+    <p>Before the first passcode entry, the kernel does not have the complete keybag. Files assigned to classes such as &ldquo;protected until first user authentication&rdquo; cannot be read yet. An operation on one of those files does not necessarily return <code>EACCES</code>. It can block while the kernel waits for a key that will not exist until someone unlocks the phone. In a normal foreground app, a user sees a spinner and unlocks. In a headless boot service, that wait is indistinguishable from a hang.</p>
     <p>The logs use <code>protected=0</code> and <code>protected=1</code>, sampled from <code>UIApplication.isProtectedDataAvailable</code>. Most of the work below was finding which reads, writes, or tool launches crossed that boundary.</p>
 
     <h3>Carbon copy was the visible stall</h3>
     <p><code>basebin_generate(false)</code> originally rebuilt <code>/var/jb/basebin/.fakelib</code> by copying <code>/usr/lib</code> through a recursive <code>carbonCopy</code>. Several early runs entered <code>carboncopy_usr_lib</code> while <code>protected=0</code> and stayed there for 39&ndash;98 seconds. When the phone was unlocked, the phase ended almost immediately and every remaining stage completed in milliseconds.</p>
-    <p>Other full copies completed while locked, so timing gave a strong clue rather than a complete explanation. The right response was to instrument every phase &mdash; directory creation, copy, symlink setup, dyld backup, Mach-O patch, merge, resign, install &mdash; and stop treating the whole <code>basebin_generate</code> span as one black box. That made the copy the dominant hold and, more importantly, showed that depending on a 36 MB BFU copy every boot was unnecessary.</p>
+    <p>Other full copies completed while locked, so timing gave a strong clue rather than a complete explanation. The right response was to instrument every phase (directory creation, copy, symlink setup, dyld backup, Mach-O patch, merge, resign, install) and stop treating the whole <code>basebin_generate</code> span as one black box. That made the copy the dominant hold and, more importantly, showed that depending on a 36 MB BFU copy every boot was unnecessary.</p>
 
     <h3>The cache was inside the directory that gets deleted</h3>
     <p>My first reuse design stored <code>.fakelib</code>, the patched dyld, and <code>.fakelib.ready</code> in <code>/var/jb/basebin</code>. It looked like the obvious place because that is where BaseBin already expected <code>.fakelib</code>.</p>
@@ -269,7 +281,7 @@ original_dyld_sha256=&lt;digest&gt;</code></pre>
       <li>the cached original dyld and patched dyld hashes;</li>
       <li>the whole <code>.fakelib</code> tree.</li>
     </ul>
-    <p>Any mismatch is a cache miss, and the original full rebuild runs. A cache that cannot prove its identity is not a cache; it is a delayed corruption bug.</p>
+    <p>Any mismatch is a cache miss, and the original full rebuild runs. A cache that cannot prove its identity is not a cache. It is a delayed corruption bug.</p>
     <p>Sealing applies Class D to every cached directory and regular file. Class D is the &ldquo;no file protection&rdquo; class, so those files do not need the BFU keybag. The manifest is written to a temporary file, assigned Class D, fsynced, renamed into <code>/.pssv-fakelib-cache</code>, and assigned Class D again. That last step matters: renaming into a protected parent can restore the parent&rsquo;s default class. Reuse only reads; it never weakens or changes protection at validation time.</p>
 
     <h3>Validation was still reading a protected file</h3>
@@ -277,7 +289,7 @@ original_dyld_sha256=&lt;digest&gt;</code></pre>
     <pre><code>[protected=0] PSSV fakelib manifest read_ok bytes=295
 ... no output until unlock ...
 [protected=1] PSSV fakelib reuse=HIT elapsed=61.790</code></pre>
-    <p>The extra operation was a hash of live <code>/usr/lib/dyld</code> to compare against the cached original. The manifest and cache were readable at BFU; the rootfs copy was not. Removing that live read made validation cache-only. OS/kernel version changes and BaseBin version changes still invalidate the profile, and the cached original/patched dyld hashes and whole tree hash still detect a damaged cache.</p>
+    <p>The extra operation was a hash of live <code>/usr/lib/dyld</code> to compare against the cached original. The manifest and cache were readable at BFU. The rootfs copy was not. Removing that live read made validation cache-only. OS/kernel version changes and BaseBin version changes still invalidate the profile, and the cached original/patched dyld hashes and whole tree hash still detect a damaged cache.</p>
     <p>The resulting sequence now runs at <code>protected=0</code>:</p>
     <pre><code>manifest read_ok
 identity_ok
@@ -310,7 +322,7 @@ inject_launchd_hook status=ok</code></pre>
     <p>One otherwise successful run finished <code>post_exploit_sequence rc=0</code> at 23:39:23 and entered <code>finalize_userspace_reboot</code> at 23:39:27. It never returned. The phone looked asleep until I forced a cold reboot at 01:22:22.</p>
     <p>A userspace reboot is a smaller operation than a full reboot. <code>reboot3(RB2_USERREBOOT)</code> asks the kernel to tear down and relaunch the userspace while leaving the kernel running. That is exactly what the jailbreak needs: launchd restarts with the injected hook, and the mounted fake lib and services come up in the finished environment.</p>
     <p>By the time the failed run reached finalize, Trigon, cache validation, trustcache upload, launchd injection, symlinks, and the bind mount had all succeeded. The last path was <code>jbctl reboot_userspace</code>, a parent blocked in <code>cmd_wait_for_exit()</code>, and the child eventually calling <code>reboot3()</code>.</p>
-    <p>I do not know which layer stopped progressing. There was no execution hold and no direct-reboot logging in that build. The process could have been suspended before jbctl completed; the child could have stalled; <code>waitpid</code> could have missed an event; or the reboot syscall could have blocked. The log establishes the boundary, not the root cause. Calling the later work a &ldquo;fix&rdquo; would be dishonest.</p>
+    <p>I do not know which layer stopped progressing. There was no execution hold and no direct-reboot logging in that build. The process could have been suspended before jbctl completed. The child could have stalled. <code>waitpid</code> could have missed an event. The reboot syscall could have blocked. The log establishes the boundary, not the root cause. Calling the later work a &ldquo;fix&rdquo; would be dishonest.</p>
 
     <h3>Keeping the process runnable without changing Auto-Lock</h3>
     <p>Two separate public assertions address the plausible process-lifetime failure.</p>
@@ -323,7 +335,7 @@ inject_launchd_hook status=ok</code></pre>
     <p>This asks power management not to take an idle system sleep or idle display sleep while the handoff is active. It is scoped to the operation and reversible. It does not edit the user&rsquo;s Auto-Lock preference, and it does not burn CPU with the old ktrw-style caffeinate spin.</p>
     <p>Second, Dopamine receives a UIKit background task through the existing Objective-C runtime bridge:</p>
     <pre><code>beginBackgroundTaskWithName:@"PSSV automatic handoff"</code></pre>
-    <p>The Foundation activity keeps the device awake; the UIKit task gives the app and its root children execution time if the device is locked anyway. Both are public APIs. Success ends the process during userspace reboot, which releases both assertions. Timeout and error paths explicitly end them. The log records expiration so a hidden system suspension cannot masquerade as a jailbreak hang.</p>
+    <p>The Foundation activity keeps the device awake. The UIKit task gives the app and its root children execution time if the device is locked anyway. Both are public APIs. Success ends the process during userspace reboot, which releases both assertions. Timeout and error paths explicitly end them. The log records expiration so a hidden system suspension cannot masquerade as a jailbreak hang.</p>
 
     <h3>Removing the indefinite child wait</h3>
     <p>At finalize the app is already uid 0 and unsandboxed. Spawning <code>jbctl</code> to perform a syscall adds a process boundary and a wait with no timeout. The new happy path avoids both.</p>
@@ -354,7 +366,7 @@ device reboots; no watchdog or task-expiration line</code></pre>
     <ul>
       <li><code>trygone/build_exploit_lib.sh</code> exits zero.</li>
       <li><code>ar t Exploits/libTrigonExploit.a</code> still contains separate <code>aop.o</code> and <code>aop_asm.o</code>.</li>
-      <li>The archive exports <code>_trigon</code>, <code>_trigon_handoff_acquire</code>, and <code>_trigon_handoff_release</code>; it has no <code>_gPrimitives</code> or generic <code>_kreadbuf</code> collision.</li>
+      <li>The archive exports <code>_trigon</code>, <code>_trigon_handoff_acquire</code>, and <code>_trigon_handoff_release</code>, with no <code>_gPrimitives</code> or generic <code>_kreadbuf</code> collision.</li>
       <li>Both <code>REAL_BACKEND=1</code> and <code>REAL_BACKEND=0</code> build cleanly.</li>
       <li>The real app has exactly one <code>T _pssv_run_backend</code>, all three Trigon symbols, and no stub-backend log strings.</li>
       <li>The stub app has exactly one <code>T _pssv_run_backend</code>, no Trigon exports, one <code>[stub]</code> string, and no <code>[trigon]</code> strings.</li>
@@ -394,8 +406,8 @@ finalize entered          uptime 70.187   protected=0</code></pre>
       <li><strong>Instrument the wait before optimizing it.</strong> The blockers moved from <code>carbonCopy</code> to rootfs validation to launchd injection to the final reboot handoff.</li>
       <li><strong>Persistence belongs outside the lifecycle that recreates it.</strong> <code>prepareBootstrap</code> removes <code>/basebin</code> every run, so the cache lives beside it.</li>
       <li><strong>BFU file access is part of the API.</strong> Protection class, not just existence or permissions, determines whether a read or launch can complete.</li>
-      <li><strong>Completion needs downstream evidence.</strong> A time-based <code>healthy</code> flag is a hint; <code>rc=0</code>, finalize, SSH, and the mount are evidence.</li>
-      <li><strong>Use scoped execution holds.</strong> A Foundation activity and UIKit background task are reversible and targeted; persistent Auto-Lock edits and spinning threads are not.</li>
+      <li><strong>Completion needs downstream evidence.</strong> A time-based <code>healthy</code> flag is a hint. The real evidence is <code>rc=0</code>, finalize, SSH and the mount.</li>
+      <li><strong>Use scoped execution holds.</strong> A Foundation activity and UIKit background task are reversible and targeted. Persistent Auto-Lock edits and spinning threads are not.</li>
       <li><strong>Keep a fallback when an API is ambiguous.</strong> Direct <code>reboot3()</code> returned <code>rc=1 errno=0</code>, so jbctl and the watchdog remain useful until that return is understood.</li>
       <li><strong>Keep the boring copy.</strong> The stable pair is restorable, checksummed, and separate from in-progress code.</li>
     </ol>
@@ -407,7 +419,7 @@ finalize entered          uptime 70.187   protected=0</code></pre>
     <p>None of the hard primitives here are mine. This project is the integration layer on top of other people's work.</p>
     <ul>
       <li><strong><a href="https://github.com/alfiecg24">Alfie CG</a></strong> for Trigon64e and the deterministic kernel read/write it exposes. Determinism is what makes a zero-input untether reasonable to attempt at all.</li>
-      <li><strong><a href="https://github.com/Ingan121/FSUntether">Ingan121</a></strong> for FSUntether, including the finding that <code>TestFlightServiceExtension</code> runs before first unlock, which is the basis of the trigger. Ingan121 documented that path as patched in iOS 17.0 DB3; this target predates the patch.</li>
+      <li><strong><a href="https://github.com/Ingan121/FSUntether">Ingan121</a></strong> for FSUntether, including the finding that <code>TestFlightServiceExtension</code> runs before first unlock, which is the basis of the trigger. Ingan121 documented that path as patched in iOS 17.0 DB3. This target predates the patch.</li>
       <li><strong><a href="https://github.com/opa334/Dopamine">opa334</a></strong> for Dopamine, libjailbreak, BaseBin, and TrollStore.</li>
       <li><strong><a href="https://github.com/LinusHenze/Fugu14">Linus Henze</a></strong> for the CoreTrust exploit (CVE-2022-26766) and iDownload from Fugu14.</li>
       <li><strong>Ian Beer</strong> for the MacDirtyCow bug (CVE-2022-46689), with the iOS implementation by <strong><a href="https://github.com/zhuowei">zhuowei</a></strong>.</li>
