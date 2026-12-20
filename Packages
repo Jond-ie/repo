@@ -880,6 +880,42 @@ Depiction: https://jond-ie.github.io/repo/depictions/com.johndie.crest.html
 Name: Crest
 SileoDepiction: https://jond-ie.github.io/repo/depictions/com.johndie.crest.json
 
+Package: com.johndie.crest
+Version: 1.2.0
+Architecture: iphoneos-arm64e
+Maintainer: Jond_ie
+Installed-Size: 20576
+Depends: firmware (>= 15.0)
+Filename: debs/com.johndie.crest_1.2.0_iphoneos-arm64e.deb
+Size: 4323626
+MD5sum: ad9d9d3f3783caa3cf6bd534c05aa20f
+SHA1: 3c7d481a4f2bee030b83ac3d978dc38fa51956f7
+SHA256: fbd30336afafe512ce9545b4d54874ccf2e54ff2e6fb6fc0cb13d2958bf98151
+Section: Applications
+Description: High-quality offline music player. Bit-Perfect mode, and plays FLAC, ALAC, DSD, Opus and more at each file's own sample rate, with gapless playback, beat-matched Automix, a parametric EQ that follows your headphones, lyrics, scrobbling, CarPlay and a widget.
+Author: Jond_ie
+Depiction: https://jond-ie.github.io/repo/depictions/com.johndie.crest.html
+Name: Crest
+SileoDepiction: https://jond-ie.github.io/repo/depictions/com.johndie.crest.json
+
+Package: com.johndie.crest
+Version: 1.2.0
+Architecture: iphoneos-arm64
+Maintainer: Jond_ie
+Installed-Size: 20576
+Depends: firmware (>= 15.0)
+Filename: debs/com.johndie.crest_1.2.0_iphoneos-arm64.deb
+Size: 4324774
+MD5sum: b9e897ce8b3696823176ad713e82ae6e
+SHA1: a2453c980d29d657022a55672e2f7a230377419c
+SHA256: bd24ac138ce6eb7c4b73051ac980746bc8086accad700d1dffc95ec379d82434
+Section: Applications
+Description: High-quality offline music player. Bit-Perfect mode, and plays FLAC, ALAC, DSD, Opus and more at each file's own sample rate, with gapless playback, beat-matched Automix, a parametric EQ that follows your headphones, lyrics, scrobbling, CarPlay and a widget.
+Author: Jond_ie
+Depiction: https://jond-ie.github.io/repo/depictions/com.johndie.crest.html
+Name: Crest
+SileoDepiction: https://jond-ie.github.io/repo/depictions/com.johndie.crest.json
+
 Package: com.johndie.density
 Version: 1.0.0
 Architecture: iphoneos-arm64
