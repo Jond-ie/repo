@@ -12,7 +12,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Version",
-          "text": "1.2.0",
+          "text": "1.2.1",
           "_sync": "compat"
         },
         {
@@ -82,11 +82,11 @@
         },
         {
           "class": "DepictionHeaderView",
-          "title": "What's New in 1.2.0"
+          "title": "What's New in 1.2.1"
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- **More places to play from:** Navidrome and other Subsonic servers, WebDAV folders, UPnP / DLNA media servers, and folders linked from Files (Google Drive, Dropbox, OneDrive, iCloud Drive, SMB shares). Crest downloads the original file as a song plays, so Bit-Perfect, gapless and Automix work the same.\n- **Classic:** the whole app as a 2007 iPod classic, with a click wheel. Settings → Skins → From Crest.\n- **Sound:** Crossfeed, Loudness, Night, Channel Delay, Key, and Fidelity in Get Info (true peak, dynamic range, fake hi-res and lossy-source checks).\n- **Engine:** gapless joins stay clean when the output resamples, no gap when the sample rate changes on the speaker or Bluetooth, seeks and skips without clicks, exact seeks in Opus and server MP3s.\n- **FTP** in Wi-Fi Transfer, Romanized lyrics, Start Radio, and more. The full list is under Changelog."
+          "markdown": "- **WebDAV and UPnP songs** download and play again. In 1.2.0 Crest asked those servers for the wrong address.\n- **Linked folders** show each song's own tags instead of its file name. Tap Sync Now once in Settings → Servers after updating.\n- **Now Playing** no longer flashes black between songs with Background set to Blurred Cover.\n- **Opus .m4a files** show their cover, and .m4b audiobooks in WebDAV and linked folders are listed.\n- New in 1.2.0: servers, linked folders, Classic, Key and Fidelity. The full list is under Changelog."
         },
         {
           "class": "DepictionHeaderView",
@@ -118,6 +118,14 @@
       "tabname": "Changelog",
       "class": "DepictionStackView",
       "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "1.2.1"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**Fixed**\n\n- **WebDAV and UPnP songs** download and play again. In 1.2.0 Crest asked those servers for the wrong address.\n- **Servers on plain `http://`** with a normal domain name connect. iOS blocked them before.\n- **Interrupted syncs** keep the songs of any folder that didn't answer, and say the sync was incomplete.\n- **Server songs** play after a relaunch with Look for New Music on Open turned off.\n- **Mobile Data MP3s** play again after their download finishes, and after Remove Downloads.\n- **Fidelity** only checks a server song once the original is downloaded, never the Mobile Data MP3. Earlier results are cleared, so tap Check Fidelity again.\n- **EQ:** Undo and Redo include the graphic EQ's faders.\n- **Server audiobooks** show their chapters once downloaded.\n- **FTP** in Wi-Fi Transfer only takes a file from the device that signed in.\n- **Linked folders** read the tags of files that are already on the iPhone. Songs were listed by file name, with no artist, until they had been downloaded and the library was scanned again. ([#30](https://github.com/Jond-ie/crest/issues/30))\n- **Tags of a downloaded song** (WebDAV and linked folders) show up in the library right away.\n- **Opus `.m4a` files** show their cover. ([#30](https://github.com/Jond-ie/crest/issues/30))\n- **Song changes in Now Playing** no longer flash black with Background set to Blurred Cover. The last cover stays until the next one is ready, then fades. ([#32](https://github.com/Jond-ie/crest/issues/32))\n- **Audiobooks (`.m4b`)** in WebDAV and linked folders are listed.\n- **Server songs that come back** after going missing stay in the library with Look for New Music on Open turned off."
+        },
         {
           "class": "DepictionHeaderView",
           "title": "1.2.0"
